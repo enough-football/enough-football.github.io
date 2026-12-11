@@ -963,7 +963,7 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
   const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // ---------- 問答排名（Google 試算表）----------
   // 把 Apps Script 部署後的網址貼在下面引號裡；空白時只顯示自己的分數。
-  const STATS_URL = '';
+  const STATS_URL = 'https://script.google.com/macros/s/AKfycby9M3JJ0RL0zM70kcRksy-qC9Oa_XTrxZH3vEATEer1xN8kQixEZCigvBGKTRnsTjrz9A/exec';
   const rankEl = document.getElementById('rank');
   const hit = q => STATS_URL ? fetch(STATS_URL + '?' + q, { cache: 'no-store' }).then(r => r.json()) : Promise.reject();
   try { if (STATS_URL && !sessionStorage.getItem('fv')) { hit('a=view').catch(() => {}); sessionStorage.setItem('fv', '1'); } } catch (e) {}
