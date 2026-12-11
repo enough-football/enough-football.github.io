@@ -976,8 +976,12 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
     if (st) {
       const n = st.dist.reduce((a, b) => a + b, 0), others = n - 1;
       const lower = st.dist.slice(0, r).reduce((a, b) => a + b, 0);
-      if (others >= 9) html += '<p class="r-pct">你贏過了 ' + Math.round(lower / others * 100) + '% 的作答者</p>';
-      else html += cheer(r, t) + '<p class="r-note">' + nb('目前共 ' + n + ' 次作答，人數多一點就會顯示排名。') + '</p>';
+      const higher = st.dist.slice(r + 1).reduce((a, b) => a + b, 0), same = st.dist[r] - 1;
+      if (others < 1) html += '<p class="r-pct">你是第一個挑戰的人！</p><p class="r-note">' + nb('之後有人作答，就能看到你們的比較。') + '</p>';
+      else {
+        html += '<p class="r-pct">你贏過了 ' + Math.round(lower / others * 100) + '% 的作答者</p>';
+        html += '<p class="r-note">' + nb('在 ' + n + ' 次作答中排第 ' + (higher + 1) + ' 名' + (same > 0 ? '，和 ' + same + ' 人同分' : '') + '。') + '</p>';
+      }
       const mx = Math.max(...st.dist, 1);
       html += '<div class="hist" aria-hidden="true">' + st.dist.map((c, i) => '<div class="bar' + (i === r ? ' me' : '') + '" style="height:' + Math.max(3, c / mx * 100) + '%" title="' + c + ' 次"></div>').join('') + '</div>' +
         '<div class="axis" aria-hidden="true">' + st.dist.map((c, i) => '<span>' + i + ' 題</span>').join('') + '</div>' +
