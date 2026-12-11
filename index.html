@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「足」夠了解？</title>
+<meta name="claude:search" content="足球推廣專題的捲動式互動長篇：往下滑，一顆球從 1914 年臺南的校園出發，滾進五個年代的臺灣足球史插畫，再滾上直立球場踢完一場比賽的規則，最後飛過英超、西甲、德甲、義甲、法甲五站。米白紙張、手繪插畫、深棕對話框，結尾有翻牌小卡、人物卡、聯賽比較表與小測驗。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<style>
+/* VOICE  溫暖、說故事，像窩窩的捲動式專題繪本
+   IDEA   同一顆球走完三段旅程：臺灣足球的一百年、一場比賽的 90 分鐘、歐洲五大聯賽
+   PICTURE 年代插畫、直立球場、聯賽大圓章輪流當舞台，球在它們之間滾進滾出
+   COLOUR 米白紙 #f5ead6、草地綠 #5f8a5a、深棕框 #3b2a20、橄欖 #6c8a4b，聯賽段落用各自代表色
+   TYPE   Noto Serif TC 粗體標題；LAYOUT 單欄捲動＋黏貼舞台 */
+/* VOICE  溫暖、說故事，像窩窩的捲動式專題繪本
+   IDEA   一顆舊皮球從 1914 年的紅磚校園一路滾到今天的社區球場
+   PICTURE 每個年代一張滿版插畫當舞台，文字框疊在上面逐句出現
+   COLOUR 米白紙 #f5ead6、草地綠 #5f8a5a、深棕框 #3b2a20、橄欖 #6c8a4b
+   TYPE   Noto Serif TC 粗體標題，內文明體/黑體；LAYOUT 單欄捲動＋黏貼舞台 */
+:root{color-scheme:light;--paper:#f5ead6;--paper2:#efe1c6;--grass:#5f8a5a;--grass2:#557d50;--road:#d9d6cf;--brown:#3b2a20;--olive:#6c8a4b;--ink:#2d2c28;--muted:#6f655a;--serif:'Noto Serif TC','Songti TC','PMingLiU',serif;--sans:'Noto Sans TC','Microsoft JhengHei',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+#part1,#part2,#part3,#facts,#quiz{scroll-margin-top:var(--navh,52px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.85 var(--sans);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--serif);margin:0;line-height:1.3}
+img{max-width:100%;display:block}
+a{color:inherit}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .18  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.box{display:inline-block;background:var(--brown);color:#fbf3e4;padding:.7em 1.3em;font:700 clamp(1rem,2.2vw,1.35rem)/1.7 var(--serif);letter-spacing:.06em;clip-path:polygon(1.5% 8%,9% 0,38% 4%,71% 0,98% 6%,100% 48%,97.5% 95%,66% 100%,30% 96%,4% 100%,0 60%)}
+.ball{width:var(--s,48px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#d79a5e 0 12%,transparent 13%),repeating-linear-gradient(35deg,#8a5428 0 9px,#7a4920 9px 11px),#8a5428;box-shadow:inset -6px -8px 0 #5f3517,0 10px 8px -6px #0005;position:relative}
+.ball::after{content:"";position:absolute;inset:18% 44%;background:#e9d3b0;border-radius:3px;transform:rotate(-20deg)}
+.topbar{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:14px;padding:10px max(4vw,16px);background:#2d2c28f0;color:#fff;font-size:.875rem}
+.topbar a{text-decoration:none}
+.topbar .home{font:700 1rem/1 var(--serif)}
+.progress{position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:var(--olive)}
+.topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.topbar nav a{padding:6px 10px;border-radius:2px;color:#ffffffbf}
+.topbar nav a.on{background:var(--olive);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.topbar .home{white-space:nowrap}
+#track{position:absolute;left:0;top:0;width:100%;height:10px;pointer-events:none;z-index:1;overflow:visible}
+#trail{fill:none;stroke:#3b2a20;stroke-opacity:.5;stroke-width:4;stroke-dasharray:1 16;stroke-linecap:round}
+#done{fill:none;stroke:#fbf3e4;stroke-width:5;stroke-linecap:round;stroke-dasharray:0 1e6;filter:drop-shadow(0 0 1.5px #3b2a20) drop-shadow(0 2px 2px #3b2a2066)}
+#rollball{position:fixed;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;z-index:3;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 8px 5px #0004)}
+#rollball .skins{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.skin{position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity .5s}
+.v1 .skin-old,.v2 .skin-worn,.v3 .skin-new{opacity:1}
+.skin-old{background:radial-gradient(circle at 32% 28%,#d8a067 0 10%,transparent 11%),linear-gradient(115deg,transparent 47%,#5a3214 47% 50%,transparent 50%),linear-gradient(25deg,transparent 46%,#5a3214 46% 49%,transparent 49%),radial-gradient(circle at 40% 35%,#9a5f2e,#6e3d18 75%);box-shadow:inset -6px -8px 0 #4f2b10}
+.skin-old::after{content:"";position:absolute;left:46%;top:20%;width:8%;height:36%;background:repeating-linear-gradient(#ead2ab 0 2px,transparent 2px 5px);transform:rotate(-24deg)}
+.skin-worn{background:radial-gradient(circle at 32% 28%,#f1d3a6 0 10%,transparent 11%),linear-gradient(115deg,transparent 47%,#7a5232 47% 50%,transparent 50%),linear-gradient(25deg,transparent 46%,#7a5232 46% 49%,transparent 49%),radial-gradient(circle at 40% 35%,#c48a52,#9a6535 75%);box-shadow:inset -6px -8px 0 #77491f}
+.skin-new{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle r='47'/%3E%3C/clipPath%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23dcd7cc'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle r='47' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)' fill='%23222'%3E%3Cpolygon points='0.0,-17.0 16.2,-5.3 10.0,13.8 -10.0,13.8 -16.2,-5.3'/%3E%3Cpolygon points='18.8,-25.9 13.0,-43.8 28.2,-54.8 43.4,-43.8 37.6,-25.9'/%3E%3Cpolygon points='30.4,9.9 45.7,-1.2 60.9,9.9 55.1,27.8 36.2,27.8'/%3E%3Cpolygon points='0.0,32.0 15.2,43.1 9.4,60.9 -9.4,60.9 -15.2,43.1'/%3E%3Cpolygon points='-30.4,9.9 -36.2,27.8 -55.1,27.8 -60.9,9.9 -45.7,-1.2'/%3E%3Cpolygon points='-18.8,-25.9 -37.6,-25.9 -43.4,-43.8 -28.2,-54.8 -13.0,-43.8'/%3E%3C/g%3E%3Cpath d='M0.0 -17.0L0.0 -34.0M16.2 -5.3L32.3 -10.5M10.0 13.8L20.0 27.5M-10.0 13.8L-20.0 27.5M-16.2 -5.3L-32.3 -10.5' stroke='%23222' stroke-width='2.5' fill='none'/%3E%3Ccircle r='47' fill='none' stroke='%23222' stroke-width='2.5'/%3E%3C/svg%3E") center/100% no-repeat}
+.yearbig--left{right:auto!important;left:max(4vw,16px)}
+@media(max-width:600px){.topbar{gap:8px;padding-inline:12px}.topbar .sub{display:none}.topbar nav{flex-wrap:nowrap;overflow-x:auto;gap:0}.topbar nav a{padding:6px 7px;font-size:.8125rem;white-space:nowrap}}
+.topbar nav a{white-space:nowrap}
+.rstage{z-index:2}.rbeats{position:relative;z-index:4;padding-bottom:80vh!important}
+/* 三部之間的大分隔 */
+.part{position:relative;min-height:78vh;display:grid;place-items:center;background:var(--paper2);text-align:center;padding:60px 20px}
+.part p{position:relative;z-index:2;margin:0;max-width:34rem;background:var(--paper2);padding:10px 18px;font:900 clamp(1.8rem,5vw,3.2rem)/1.3 var(--serif);color:var(--brown);letter-spacing:.06em}
+.part small{display:block;font:700 .875rem/1 var(--sans);letter-spacing:.3em;color:var(--olive);margin-bottom:16px}
+.part span{display:block;font:400 1rem/1.8 var(--sans);color:var(--muted);letter-spacing:.02em;margin-top:14px}
+.part--night,.part--night p{background:#2f3350;color:#fff}
+.part--night span{color:#ffffffc0}.part--night small{color:#c9dbb0}
+.part--end{background:var(--paper)}.part--end p{background:var(--paper)}
+.endnote{display:block!important;text-align:center}.endnote h2{margin-bottom:18px}.endnote p{margin:8px 0 18px;color:#ffffffa6;font-size:.875rem}.homelink{display:inline-flex;min-height:44px;align-items:center;padding:8px 20px;border:1px solid #ffffff40;color:#fff;text-decoration:none;border-radius:2px}.homelink:hover{background:#ffffff14}
+.pitch-end{position:relative;overflow:hidden;color:#fff;text-align:center;padding:clamp(80px,12vw,140px) 20px clamp(70px,10vw,110px);background:repeating-linear-gradient(90deg,#5c8550 0 110px,#557d4a 110px 220px)}
+.pitch-end::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 30%,#1f2b1c99);pointer-events:none}
+.pe-lines span{position:absolute;border-color:#ffffffb8}
+.pe-half{left:50%;top:0;bottom:0;border-left:3px solid;transform:translateX(-1.5px)}
+.pe-circle{left:50%;top:50%;width:min(56vw,380px);aspect-ratio:1;border:3px solid;border-radius:50%;transform:translate(-50%,-50%)}
+.pe-spot{left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;background:#ffffffd0;border-radius:50%}
+.pe-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.pe-whistle{font:700 .8125rem/1 var(--sans);letter-spacing:.3em;color:#f3d99e;background:#2d2c28;padding:8px 14px;border-radius:2px}
+.pitch-end h2{font:900 clamp(2.4rem,7vw,4.4rem)/1.2 var(--serif);letter-spacing:.08em;margin:22px 0 30px;text-shadow:0 3px 0 #2d2c2855}
+.pe-parts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:26px}
+.pe-parts a{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:130px;padding:12px 18px;background:var(--paper);color:var(--brown);text-decoration:none;font:900 1.05rem/1.2 var(--serif);box-shadow:4px 4px 0 #2d2c2866;transition:transform .2s}
+.pe-parts a small{font:700 .75rem/1 var(--sans);letter-spacing:.2em;color:var(--olive)}
+.pe-parts a:hover{transform:translateY(-3px)}
+.pitch-end .homelink{background:#2d2c28cc;border-color:#ffffff55}
+.pe-answer{margin:0 0 28px;font:700 1rem/1.6 var(--serif);color:#fffffff0;text-shadow:0 1px 2px #0005}
+.opening h1{font-size:clamp(3rem,9vw,6rem)}
+.vids .vidlist{display:flex;flex-wrap:wrap;gap:8px;background:var(--brown);padding:16px;max-width:34rem;clip-path:polygon(1% 4%,9% 0,38% 3%,71% 0,99% 4%,100% 50%,98.5% 97%,66% 100%,30% 97%,3% 100%,0 60%)}
+.vidlist a,.vidlist .soon{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 14px;font:700 .9375rem/1.3 var(--serif);border-radius:2px;text-decoration:none}
+.vidlist a{background:var(--paper);color:var(--brown)}
+.vidlist a::before{content:"";border-left:9px solid var(--olive);border-block:6px solid transparent}
+.vidlist a:hover{background:#fff;color:var(--olive)}
+.vidlist .soon{border:1px dashed #ffffff55;color:#ffffffa6}
+.vidlist .soon small{font:400 .75rem/1 var(--sans)}
+.pe-q{display:block;font:700 clamp(1rem,2.2vw,1.3rem)/1.4 var(--sans);letter-spacing:.3em;color:#f3d99e;margin-bottom:6px;text-shadow:none}
+.goaltxt{font:900 58px/1 Georgia,'Noto Serif TC',serif;fill:#fff;paint-order:stroke;stroke:#3b2a20;stroke-width:8px;stroke-linejoin:round}
+.hl[data-k=shot].show .goaltxt{animation:goalpop .6s .75s both}
+@keyframes goalpop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.15)}100%{transform:scale(1)}}
+.goaltxt{transform-box:fill-box;transform-origin:center}
+.quiz .opts{grid-template-columns:1fr}
+.quiz .opts button{text-align:left;padding:10px 14px}
+.q .ex{margin:6px 0 0;padding:10px 14px;background:#f3e8d2;font-size:.9375rem;line-height:1.75;color:var(--ink)}
+button.cta{border:0;cursor:pointer}
+/* 文字跟著螢幕大小縮放：手機約 15px、筆電約 17px、大螢幕到 20px */
+html{font-size:clamp(15px,calc(.35vw + 12.5px),20px)}
+/* 文字一律排到行尾才換行（iPhone Safari 的 pretty/balance 會提早換行） */
+*{text-wrap:wrap}
+@media(max-width:380px){.topbar .home{font-size:.875rem}.topbar nav a{padding:6px 5px;font-size:.75rem}}
+/* 插畫分層：背景＝原圖（降飽和），人物＝去背層（加陰影浮出），兩層同步縮放，不會錯位 */
+.era .stage img.lay-bg,.era .stage img.lay-fg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,center);transform-origin:center 60%;transform:scale(calc(1.12 - var(--k,0) * .12))}
+.era .stage img.lay-bg{filter:none}
+.era .stage img.lay-fg{z-index:1;filter:drop-shadow(0 4px 6px #2d2c2838) drop-shadow(0 14px 22px #2d2c2826)}
+.era .stage::after{z-index:1}
+.era .stage .era-tag,.era .stage .yearbig{z-index:3}
+@media (max-aspect-ratio:1/1){
+  /* 手機、平板直放：插畫滿版，往下捲時由左往右慢慢移（位置由程式控制） */
+  .era .stage img.lay-bg,.era .stage img.lay-fg{object-fit:cover;transform:none}
+  .era .stage .era-tag{top:calc(var(--navh,52px) + 12px)}
+}
+
+
+
+
+/* 回到最上面 */
+.era .stage .yearbig{bottom:max(4vh,84px)}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));z-index:35;width:52px;height:52px;border-radius:50%;border:2px solid var(--brown);background:var(--paper);color:var(--brown);display:grid;place-items:center;cursor:pointer;box-shadow:3px 3px 0 #3b2a2040;opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s,background .2s;padding:0}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:#fffaf0}.totop:active{transform:scale(.94)}
+.totop svg{width:30px;height:30px;display:block}
+.totop:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+/* 插畫載入：先顯示該畫的主色，載好再淡入 */
+.era .stage{background:linear-gradient(var(--ct,#e8dcc4),var(--cb,#c9b48e))}
+.era .stage img.lay-bg,.era .stage img.lay-fg{opacity:0;transition:opacity .5s}
+.era .stage img.lay-bg.ok,.era .stage img.lay-fg.ok{opacity:1}
+/* 問答結果與排名 */
+.rank{margin:28px auto 8px;max-width:640px;background:#3b2a20;color:#f6efe2;padding:26px 24px 22px;border-radius:6px;box-shadow:6px 6px 0 #3b2a2033;text-align:center}
+.rank .r-score{font:700 clamp(1.5rem,5vw,2.1rem)/1.3 var(--serif);margin:0}
+.rank .r-pct{font:900 clamp(1.25rem,4.4vw,1.75rem)/1.4 var(--serif);color:#f0d27a;margin:8px 0 0}
+.rank .nb{display:inline-block}
+.rank .r-note{font:400 .95rem/1.7 var(--sans);color:#e4d6bf;margin:6px 0 0}
+.rank .hist{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:120px;margin:20px 4px 4px}
+.rank .bar{position:relative;background:#f6efe233;border-radius:3px 3px 0 0;min-height:3px;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.rank .bar.me{background:#f0d27a}
+.rank .bar.me::before{content:"你";position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);font:700 .8rem/1 var(--sans);color:#f0d27a;white-space:nowrap}
+.rank .axis{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 4px;font:400 .8rem/1.6 var(--sans);color:#cbbba0}
+.rank .r-foot{font:400 .82rem/1.6 var(--sans);color:#cbbba0;margin:14px 0 0}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<svg id="track" aria-hidden="true"><path id="trail"/><path id="done"/></svg>
+<div id="rollball" aria-hidden="true"><div class="skins"><span class="skin skin-old"></span><span class="skin skin-worn"></span><span class="skin skin-new"></span></div></div>
+<header class="topbar">
+  <a class="home" href="#top">「足」夠了解？</a>
+  <nav aria-label="章節"><a href="#part1">臺灣足球史</a><a href="#part2">足球規則</a><a href="#part3">五大聯賽</a><a href="#facts">延伸</a></nav>
+  <span class="progress" id="prog"></span>
+</header>
+
+<!-- ============ 開場 ============ -->
+<style>
+.opening{min-height:100vh;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#fbf3e2,var(--paper) 60%)}
+.opening .cloud{position:absolute;border-radius:50%;background:#fff6e6;filter:blur(30px);opacity:.8}
+.opening-in{text-align:center;padding:0 20px 8vh;position:relative;z-index:2}
+.opening .kicker{font:700 .875rem/1 var(--sans);letter-spacing:.3em;color:var(--olive);margin-bottom:22px}
+.opening h1{font-size:clamp(2.4rem,7vw,5rem);font-weight:900;letter-spacing:.08em;color:var(--brown)}
+.opening p{margin:18px auto 0;max-width:32em;color:var(--muted)}
+.opening .trio{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.opening .trio a{padding:6px 14px;border:1px solid #3b2a2040;border-radius:2px;color:var(--brown);text-decoration:none;font-weight:700;font-size:.9375rem;background:#fffaf0}
+.opening .trio a:hover{border-color:var(--olive);color:var(--olive)}
+.opening .ground{position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(180deg,#d9cdb6,#cfc2a8)}
+.opening .ground::before{content:"";position:absolute;left:0;right:0;top:-2px;height:4px;background:#e9dcc3}
+.hint{position:absolute;bottom:6vh;left:50%;transform:translateX(-50%);z-index:2;font-size:.875rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:6px}
+.hint::after{content:"";width:2px;height:34px;background:linear-gradient(var(--muted),transparent);animation:drip 1.6s infinite}
+@keyframes drip{0%{transform:scaleY(.2);transform-origin:top}60%{transform:scaleY(1)}100%{opacity:0}}
+</style>
+<section class="opening" id="top">
+  <span class="cloud" style="width:40vw;height:18vw;left:-6vw;top:10vh" aria-hidden="true"></span>
+  <span class="cloud" style="width:34vw;height:16vw;right:-4vw;top:24vh" aria-hidden="true"></span>
+  <div class="opening-in">
+    <div class="kicker">足球推廣畢業專題 · 互動專題</div>
+    <h1>「足」夠了解？</h1>
+    <p class="ask">臺灣足球的一百年、一場比賽的 90 分鐘、歐洲五大聯賽，你知道多少？往下滑，跟著這顆球找答案。</p>
+    <div class="trio"><a href="#part1">第一部 · 臺灣足球史</a><a href="#part2">第二部 · 足球規則</a><a href="#part3">第三部 · 五大聯賽</a></div>
+  </div>
+  <div class="ground" aria-hidden="true"></div>
+  <div class="hint" aria-hidden="true">往下滑，跟著這顆球走</div>
+</section>
+
+<!-- ============ 第一部：臺灣足球史 ============ -->
+<style>
+.era{position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;z-index:2}
+.stage img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.12 - var(--k,0) * .12));transform-origin:center 60%;filter:saturate(calc(.7 + var(--k,0) * .3))}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#00000000 55%,#2d2c2855)}
+.yearbig{position:absolute;right:max(4vw,16px);bottom:4vh;z-index:2;font:900 clamp(3rem,11vw,8rem)/1 var(--serif);color:#fff;opacity:.92;text-shadow:0 4px 18px #0005;letter-spacing:.02em}
+.era-tag{position:absolute;left:max(4vw,16px);top:76px;z-index:2;background:var(--olive);color:#fff;font:700 .875rem/1 var(--sans);padding:8px 12px;letter-spacing:.12em}
+.beats{position:relative;z-index:4;margin-top:-100vh;padding:40vh max(4vw,16px) 30vh;display:flex;flex-direction:column;gap:46vh;pointer-events:none}
+.beat{max-width:34rem;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s;pointer-events:auto}
+.beat.r{align-self:flex-end}
+.beat.show{opacity:1;transform:none}
+.beat .yr{display:inline-block;background:#fbf3e4;color:var(--brown);font:900 .9375rem/1 var(--serif);padding:8px 12px;margin-bottom:-4px;letter-spacing:.08em}
+.beat .box{display:block}
+.beat .box small{display:block;font:400 .9375rem/1.8 var(--sans);letter-spacing:.02em;color:#eadcc6;margin-top:6px}
+.title-card{background:var(--paper);padding:20px 24px;max-width:30rem;box-shadow:8px 8px 0 #3b2a2033}
+.title-card .n{font:900 .875rem/1 var(--sans);letter-spacing:.26em;color:var(--olive)}
+.title-card h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;color:var(--brown);margin:8px 0 6px}
+.title-card p{margin:0;color:var(--muted);font-size:.9375rem}
+@media(max-width:600px){.beats{gap:50vh;padding-top:75vh}.beat{max-width:100%}.beat.r{align-self:stretch}.stage img{object-position:var(--pos,center)}}
+.pass{position:relative;height:56vh;background:linear-gradient(180deg,var(--paper),var(--paper2));overflow:hidden;display:grid;place-items:center}
+.pass p{position:relative;z-index:1;font:700 clamp(1.1rem,2.6vw,1.6rem)/1.6 var(--serif);color:var(--brown);text-align:center;padding:0 20px;margin:0;max-width:min(16em,100%);background:var(--paper);padding:6px 16px}
+</style>
+<div class="part" id="part1"><p><small>第一部</small>一顆球，滾過一百年<span>1914 年，一位英國校長在臺南的校園裡，把一顆皮球踢向學生。</span></p></div>
+<section class="era" id="era1" data-pan="lr" data-ball=".381,.84,.091" data-years="1914,1924,1929">
+  <div class="stage" style="--ct:#9bd2f2;--cb:#d07c4a"><img fetchpriority="high" class="lay-bg" src="assets/story/history-1910-1920-bg-2048.webp" srcset="assets/story/history-1910-1920-bg-1280.webp 1280w, assets/story/history-1910-1920-bg-2048.webp 2048w, assets/story/history-1910-1920-bg.webp 3072w" sizes="(max-aspect-ratio:1/1) 70vh, 100vw" alt="" aria-hidden="true" style="--pos:30% 50%;--px:30%"><img fetchpriority="high" class="lay-fg" src="assets/story/history-1910-1920-fg-2048.webp" srcset="assets/story/history-1910-1920-fg-1280.webp 1280w, assets/story/history-1910-1920-fg-2048.webp 2048w, assets/story/history-1910-1920-fg.webp 3072w" sizes="(max-aspect-ratio:1/1) 70vh, 100vw" alt="穿吊帶褲的老師在紅磚校舍前踢球，三個學生圍著看的插畫" style="--pos:30% 50%;--px:30%"><span class="era-tag">第一章</span><span class="yearbig" data-year>1914</span></div>
+  <div class="beats">
+    <div class="beat title-card"><span class="n">CHAPTER 1 · 1910 - 1920 年代</span><h2>校園裡的第一顆球</h2><p>足球最早在臺灣落腳的地方，是學校。</p></div>
+    <div class="beat" data-y="1914"><span class="yr">1914</span><span class="box">英國宣教士萬榮華出任臺南長老教中學校長，在校園推廣英式足球。<small>長老教中學，就是今天的長榮中學。</small></span></div>
+    <div class="beat r" data-y="1924"><span class="yr">1924</span><span class="box">臺北二中校長河瀨半四郎把足球定為「校技」。<small>臺北二中，就是今天的成功高中。</small></span></div>
+    <div class="beat" data-y="1929"><span class="yr">1929</span><span class="box">南部蹴球聯盟成立，辦了第一屆「巴克禮盃」。<small>足球從一所學校，走到了一整個地方。</small></span></div>
+    <div class="beat r vids"><span class="yr">本章影片</span><div class="vidlist"><a href="https://www.youtube.com/watch?v=Mvbyi7tiuA4" target="_blank" rel="noopener noreferrer">1. 百年夢</a><a href="https://www.youtube.com/watch?v=wTyeOyf4XCg" target="_blank" rel="noopener noreferrer">2. 台韓大戰</a><a href="https://www.youtube.com/watch?v=4qjJQBzorb8" target="_blank" rel="noopener noreferrer">3. 黃金年代</a></div></div>
+  </div>
+</section>
+
+<!-- 過場：球滾到下一章 -->
+<style>
+.pass{position:relative;height:56vh;background:linear-gradient(180deg,var(--paper),var(--paper2));overflow:hidden;display:grid;place-items:center}
+.pass p{position:relative;z-index:1;font:700 clamp(1.1rem,2.6vw,1.6rem)/1.6 var(--serif);color:var(--brown);text-align:center;padding:0 20px;margin:0;max-width:min(16em,100%);background:var(--paper);padding:6px 16px}
+</style>
+<div class="pass"><p>球場從校園，一路延伸到整座島。</p></div>
+
+<section class="era" id="era2" data-pan="lr" data-ball=".464,.855,.098" data-years="1930,1934,1940">
+  <div class="stage" style="--ct:#e2e7ea;--cb:#d8af7d"><img loading="lazy" decoding="async" class="lay-bg" src="assets/story/history-1930-1945-bg-2048.webp" srcset="assets/story/history-1930-1945-bg-1280.webp 1280w, assets/story/history-1930-1945-bg-2048.webp 2048w, assets/story/history-1930-1945-bg.webp 3072w" sizes="(max-aspect-ratio:1/1) 70vh, 100vw" alt="" aria-hidden="true" style="--pos:40% 50%;--px:40%"><img loading="lazy" decoding="async" class="lay-fg" src="assets/story/history-1930-1945-fg-2048.webp" srcset="assets/story/history-1930-1945-fg-1280.webp 1280w, assets/story/history-1930-1945-fg-2048.webp 2048w, assets/story/history-1930-1945-fg.webp 3072w" sizes="(max-aspect-ratio:1/1) 70vh, 100vw" alt="白衣學生與紅衣球員搶球，一旁站著軍人的插畫" style="--pos:40% 50%;--px:40%"><span class="era-tag">第二章</span><span class="yearbig" data-year>1930</span></div>
+  <div class="beats">
+    <div class="beat title-card"><span class="n">CHAPTER 2 · 1930 - 1945 年</span><h2>全島冠軍，前進甲子園</h2><p>比賽越辦越大，時代的壓力也越來越近。</p></div>
+    <div class="beat" data-y="1930"><span class="yr">1930</span><span class="box">首屆「全島蹴球大會」在臺北開打。<small>從校內、地方盃賽，到全島性的比賽。</small></span></div>
+    <div class="beat r" data-y="1934"><span class="yr">1934</span><span class="box">長老教中學赴日交流，和神戶一中、廣島一中交手。</span></div>
+    <div class="beat" data-y="1940"><span class="yr">1940</span><span class="box">長榮中學拿下全島冠軍，代表臺灣到南甲子園參加正式全國大賽。<small>同一段時間，教會學校也面對神社參拜的爭議；戰事擴大後，球場的使用受到影響。</small></span></div>
+    <div class="beat r vids"><span class="yr">本章影片</span><div class="vidlist"><a href="https://www.youtube.com/watch?v=SvvwGD7Wg6k" target="_blank" rel="noopener noreferrer">4. 球場台灣魂</a><a href="https://www.youtube.com/watch?v=Ed6ZoTpK13M" target="_blank" rel="noopener noreferrer">5. 遠征日本</a></div></div>
+  </div>
+</section>
+
+<div class="pass"><p>戰爭結束，球場上換了一批人。</p></div>
+
+<section class="era" id="era3" data-pan="rl" data-ball=".306,.513,.1" data-years="1946,1954,1958,1967">
+  <div class="stage" style="--ct:#fefefe;--cb:#ba9368"><img loading="lazy" decoding="async" class="lay-bg" src="assets/story/history-1946-1960-bg-2048.webp" srcset="assets/story/history-1946-1960-bg-1280.webp 1280w, assets/story/history-1946-1960-bg-2048.webp 2048w, assets/story/history-1946-1960-bg.webp 3072w" sizes="(max-aspect-ratio:1/1) 70vh, 100vw" alt="" aria-hidden="true" style="--pos:26% 50%;--px:26%"><img loading="lazy" decoding="async" class="lay-fg" src="assets/story/history-1946-1960-fg-2048.webp" srcset="assets/story/history-1946-1960-fg-1280.webp 1280w, assets/story/history-1946-1960-fg-2048.webp 2048w, assets/story/history-1946-1960-fg.webp 3072w" sizes="(max-aspect-ratio:1/1) 70vh, 100vw" alt="三名球員勾肩慶祝，中間的人戴著金牌，背景是港口和渡輪的插畫" style="--pos:26% 50%;--px:26%"><span class="era-tag">第三章</span><span class="yearbig" data-year>1946</span></div>
+  <div class="beats">
+    <div class="beat title-card"><span class="n">CHAPTER 3 · 1946 - 1960 年代</span><h2>港腳與兩面亞運金牌</h2><p>冠軍紀錄背後，也要看見球員從哪裡來。</p></div>
+    <div class="beat" data-y="1946"><span class="yr">1946</span><span class="box">第一屆臺灣省運動會，足球決賽臺南市隊對國防軍，場上爆發激烈衝突。</span></div>
+    <div class="beat r" data-y="1954"><span class="yr">1954 · 1958</span><span class="box">以香港球員為主的中華民國代表隊，連奪兩屆亞運足球金牌。<small>「港腳」，指的就是這些來自香港的球員。</small></span></div>
+    <div class="beat" data-y="1967"><span class="yr">1967</span><span class="box">臺北主辦亞洲盃東區預賽，大批觀眾湧進球場。<small>這段時期也有足球參與者在白色恐怖中遭政治案件波及。</small></span></div>
+    <div class="beat r vids"><span class="yr">本章影片</span><div class="vidlist"><a href="https://www.youtube.com/watch?v=KVFraKZENtY" target="_blank" rel="noopener noreferrer">6. 戰後餘生</a><a href="https://www.youtube.com/watch?v=hKpfWZwjfp8" target="_blank" rel="noopener noreferrer">7. 亞洲足球王國</a><a href="https://www.youtube.com/watch?v=E3oj_uKRuWw" target="_blank" rel="noopener noreferrer">8. 亞運金牌秘密</a><a href="https://www.youtube.com/watch?v=r9T-a0iNJqU" target="_blank" rel="noopener noreferrer">9. 華僑外交傳奇</a><a href="https://www.youtube.com/watch?v=pU2wdcWwpjg" target="_blank" rel="noopener noreferrer">10. 迷彩魂</a><a href="https://www.youtube.com/watch?v=KEJiQwZXuwE" target="_blank" rel="noopener noreferrer">11. 生存戰</a><a href="https://www.youtube.com/watch?v=aePqy_fLS24" target="_blank" rel="noopener noreferrer">12. 1967狂熱</a></div></div>
+  </div>
+</section>
+
+<div class="pass"><p>離開亞洲之後，一群女孩接住了球。</p></div>
+
+<section class="era" id="era4" data-pan="lr" data-ball=".846,.908,.091" data-years="1974,1975,1977">
+  <div class="stage" style="--ct:#f8f8f9;--cb:#a7b37e"><img loading="lazy" decoding="async" class="lay-bg" src="assets/story/history-1970-1980-bg-2048.webp" srcset="assets/story/history-1970-1980-bg-1280.webp 1280w, assets/story/history-1970-1980-bg-2048.webp 2048w, assets/story/history-1970-1980-bg.webp 3072w" sizes="(max-aspect-ratio:1/1) 70vh, 100vw" alt="" aria-hidden="true" style="--pos:88% 50%;--px:88%"><img loading="lazy" decoding="async" class="lay-fg" src="assets/story/history-1970-1980-fg-2048.webp" srcset="assets/story/history-1970-1980-fg-1280.webp 1280w, assets/story/history-1970-1980-fg-2048.webp 2048w, assets/story/history-1970-1980-fg.webp 3072w" sizes="(max-aspect-ratio:1/1) 70vh, 100vw" alt="三名女足球員高舉獎盃歡呼，左邊一名男球員走出鐵門的插畫" style="--pos:88% 50%;--px:88%"><span class="era-tag">第四章</span><span class="yearbig yearbig--left" data-year>1974</span></div>
+  <div class="beats">
+    <div class="beat title-card"><span class="n">CHAPTER 4 · 1970 - 1980 年代</span><h2>大洋洲流浪，木蘭奪冠</h2><p>一扇門關上，另一隊人走上了頒獎台。</p></div>
+    <div class="beat" data-y="1974"><span class="yr">1974</span><span class="box">中華足協被逐出亞洲足球聯盟，代表隊一度轉往大洋洲參賽。</span></div>
+    <div class="beat r" data-y="1975"><span class="yr">1975</span><span class="box">「木蘭女足」正式成軍。</span></div>
+    <div class="beat" data-y="1977"><span class="yr">1977</span><span class="box">木蘭女足在臺北贏得第二屆亞洲盃女子足球賽冠軍。<small>隔年，臺北又辦了首屆世界女子足球邀請賽。</small></span></div>
+    <div class="beat r vids"><span class="yr">本章影片</span><div class="vidlist"><a href="https://www.youtube.com/watch?v=RO4Dei0fxOU" target="_blank" rel="noopener noreferrer">13. 外交流浪記</a><a href="https://www.youtube.com/watch?v=ek3zYDnCdTU" target="_blank" rel="noopener noreferrer">14. 彩色世界盃</a><a href="https://www.youtube.com/watch?v=9mSLEQXPmTc" target="_blank" rel="noopener noreferrer">15. 木蘭傳奇</a><a href="https://www.youtube.com/watch?v=HIveSdqwAcY" target="_blank" rel="noopener noreferrer">16. 榮譽或生計</a></div></div>
+  </div>
+</section>
+
+<div class="pass"><p>1989 年，回到亞洲。球，滾到了今天。</p></div>
+
+<section class="era" id="era5" data-pan="zoom" data-ball=".572,.806,.081" data-years="1989,2002,2011,2026">
+  <div class="stage" style="--ct:#f4f5f7;--cb:#aac774"><img loading="lazy" decoding="async" class="lay-bg" src="assets/story/history-1990-present-bg-2048.webp" srcset="assets/story/history-1990-present-bg-1280.webp 1280w, assets/story/history-1990-present-bg-2048.webp 2048w, assets/story/history-1990-present-bg.webp 3072w" sizes="(max-aspect-ratio:1/1) 70vh, 100vw" alt="" aria-hidden="true" style="--pos:45% 50%;--px:45%"><img loading="lazy" decoding="async" class="lay-fg" src="assets/story/history-1990-present-fg-2048.webp" srcset="assets/story/history-1990-present-fg-1280.webp 1280w, assets/story/history-1990-present-fg-2048.webp 2048w, assets/story/history-1990-present-fg.webp 3072w" sizes="(max-aspect-ratio:1/1) 70vh, 100vw" alt="綠衣球員在滿座的球場帶球突破的插畫" style="--pos:45% 50%;--px:45%"><span class="era-tag">第五章</span><span class="yearbig" data-year>1989</span></div>
+  <div class="beats">
+    <div class="beat title-card"><span class="n">CHAPTER 5 · 1990 年代至今</span><h2>看球的人，踢球的人</h2><p>從代表隊，回到每個社區的球場。</p></div>
+    <div class="beat" data-y="1989"><span class="yr">1989</span><span class="box">以「中華台北」名義重返亞足聯，結束大洋洲的那段路。</span></div>
+    <div class="beat r" data-y="2002"><span class="yr">2002</span><span class="box">日韓世界盃帶起臺灣的看球熱潮。<small>兩年後，臺灣主辦 FIFA 五人制足球世界盃。</small></span></div>
+    <div class="beat" data-y="2011"><span class="yr">2011</span><span class="box">世界盃資格賽對上馬來西亞，約一萬五千人進場，陳昌源踢進十二碼罰球。</span></div>
+    <div class="beat r" data-y="2026"><span class="yr">現在</span><span class="box">各地陸續成立基層足球俱樂部，家長陪著孩子一起踢。<small>臺灣足球的故事，還在每一座社區球場繼續。</small></span></div>
+    <div class="beat r vids"><span class="yr">本章影片</span><div class="vidlist"><a href="https://www.youtube.com/watch?v=HUyUD_pFeDc" target="_blank" rel="noopener noreferrer">17. 2002世界盃</a><a href="https://www.youtube.com/watch?v=XC43AMvcxZc" target="_blank" rel="noopener noreferrer">18. 沙漠到綠洲</a><a href="https://www.youtube.com/watch?v=bizVg5gJrkQ" target="_blank" rel="noopener noreferrer">19. 足球在地化</a><a href="https://www.youtube.com/watch?v=pciOrWi7Z00" target="_blank" rel="noopener noreferrer">20. 破除沙漠標籤</a></div></div>
+  </div>
+</section>
+
+<!-- ============ 第二部：足球規則 ============ -->
+<style>
+.match{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:linear-gradient(90deg,var(--paper) 50%,var(--grass) 50%)}
+.rstage{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;display:grid;place-items:center;padding:64px 20px 20px;overflow:hidden;background:radial-gradient(#ffffff12 1px,transparent 1.5px) 0 0/9px 9px,var(--grass)}
+.pitch{height:min(84vh,calc((50vw - 60px) * 1130 / 760));width:auto;overflow:visible}
+.rbeats{grid-column:1;grid-row:1;padding:30vh max(4vw,16px) 40vh;display:flex;flex-direction:column;gap:62vh}
+.rbeat{max-width:30rem;margin-left:auto;opacity:.25;transition:opacity .5s}
+.rbeat.on{opacity:1}
+.rlaw{display:inline-block;background:#fbf3e4;color:var(--brown);font:900 .875rem/1 var(--serif);padding:8px 12px;margin-bottom:-4px;letter-spacing:.08em;box-shadow:0 0 0 1px #3b2a2022}
+.rbeat .box{display:block}
+.rbeat .box small{display:block;font:400 .9375rem/1.8 var(--sans);letter-spacing:.02em;color:#eadcc6;margin-top:6px}
+.rwatch{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:40px;padding:6px 14px;background:var(--olive);color:#fff;text-decoration:none;font:700 .875rem/1 var(--sans);border-radius:2px}
+.rwatch:hover{background:#56703a}
+.rwatch::before{content:"";border-left:9px solid #fff;border-block:6px solid transparent}
+/* 球場上的東西 */
+.ln{fill:none;stroke:#fffffff0;stroke-width:4}
+.hl{opacity:0;transition:opacity .5s}
+.hl.show{opacity:1}
+.glow{fill:#f3d99e55;stroke:#f3d99e;stroke-width:6}
+.dot{stroke:#fff;stroke-width:3}
+.red{fill:#b8473a}.blue{fill:#3c6aa8}.gk{fill:#e0b13c}
+.lbl{font:700 26px/1 var(--sans);fill:#fff;paint-order:stroke;stroke:#2d2c28;stroke-width:6px;stroke-linejoin:round}
+#pball{transition:transform 1.1s cubic-bezier(.45,.05,.3,1)}
+#pballSpin{animation:spin 1.4s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rcast{position:absolute;width:clamp(90px,10vw,140px);opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s;pointer-events:none;filter:drop-shadow(0 6px 4px #0003)}
+.rcast.show{opacity:1;transform:none}
+.rcast-ref{right:6%;bottom:6%}
+.rcast-gk{left:6%;bottom:6%}
+.tag8{position:absolute;right:7%;top:16%;font:900 clamp(2.4rem,5vw,4rem)/1 var(--serif);color:#fff;text-shadow:0 3px 0 #2d2c2866;opacity:0;transition:opacity .4s}
+.tag8.show{opacity:1}
+@media(max-width:820px){
+  .match{display:block;background:var(--grass)}
+  .rstage{height:100vh;padding:60px 10px 10px}
+  .pitch{height:min(78vh,calc((100vw - 20px) * 1130 / 760))}
+  .rbeats{position:relative;z-index:2;margin-top:-100vh;padding:70vh 14px 50vh;gap:85vh}
+  .rbeat{margin:0;max-width:100%;opacity:0}
+  .rbeat.on{opacity:1}
+  .rcast{width:84px}
+}
+</style>
+<div class="part" id="part2"><p><small>第二部</small>一顆球的 90 分鐘<span>球從今天的社區球場，滾進一場正式比賽。17 支規則短片，濃縮成一場比賽。</span></p></div>
+<section class="match" id="match">
+  <div class="rstage" aria-hidden="true">
+    <svg class="pitch" viewBox="-40 -40 760 1130" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="stripes" width="680" height="150" patternUnits="userSpaceOnUse"><rect width="680" height="75" fill="#679259"/><rect y="75" width="680" height="75" fill="#5f8a52"/></pattern>
+        <radialGradient id="leather" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ddd8ce"/></radialGradient>
+      </defs>
+      <rect x="-40" y="-40" width="760" height="1130" fill="url(#stripes)"/>
+      <!-- 線 -->
+      <rect class="ln" x="0" y="0" width="680" height="1050"/>
+      <line class="ln" x1="0" y1="525" x2="680" y2="525"/>
+      <circle class="ln" cx="340" cy="525" r="91.5"/>
+      <circle cx="340" cy="525" r="5" fill="#fff"/>
+      <rect class="ln" x="138.4" y="0" width="403.2" height="165"/>
+      <rect class="ln" x="248.4" y="0" width="183.2" height="55"/>
+      <rect class="ln" x="138.4" y="885" width="403.2" height="165"/>
+      <rect class="ln" x="248.4" y="995" width="183.2" height="55"/>
+      <circle cx="340" cy="110" r="5" fill="#fff"/><circle cx="340" cy="940" r="5" fill="#fff"/>
+      <path class="ln" d="M267 165 A91.5 91.5 0 0 0 413 165"/>
+      <path class="ln" d="M267 885 A91.5 91.5 0 0 1 413 885"/>
+      <path class="ln" d="M0 10 A10 10 0 0 0 10 0 M670 0 A10 10 0 0 0 680 10 M0 1040 A10 10 0 0 1 10 1050 M670 1050 A10 10 0 0 1 680 1040"/>
+      <rect x="303.4" y="-22" width="73.2" height="22" fill="#ffffff55" stroke="#fff" stroke-width="4"/>
+      <rect x="303.4" y="1050" width="73.2" height="22" fill="#ffffff55" stroke="#fff" stroke-width="4"/>
+
+      <!-- 各段重點 -->
+      <g class="hl" data-k="goals"><rect class="glow" x="296" y="-30" width="88" height="36"/><rect class="glow" x="296" y="1044" width="88" height="36"/></g>
+      <g class="hl" data-k="team">
+        <circle class="dot gk" cx="340" cy="30" r="13"/>
+        <circle class="dot blue" cx="120" cy="170" r="13"/><circle class="dot blue" cx="260" cy="150" r="13"/><circle class="dot blue" cx="420" cy="150" r="13"/><circle class="dot blue" cx="560" cy="170" r="13"/>
+        <circle class="dot blue" cx="180" cy="320" r="13"/><circle class="dot blue" cx="340" cy="300" r="13"/><circle class="dot blue" cx="500" cy="320" r="13"/>
+        <circle class="dot blue" cx="160" cy="460" r="13"/><circle class="dot blue" cx="340" cy="420" r="13"/><circle class="dot blue" cx="520" cy="460" r="13"/>
+        <circle class="dot gk" cx="340" cy="1020" r="13"/>
+        <circle class="dot red" cx="120" cy="880" r="13"/><circle class="dot red" cx="260" cy="900" r="13"/><circle class="dot red" cx="420" cy="900" r="13"/><circle class="dot red" cx="560" cy="880" r="13"/>
+        <circle class="dot red" cx="180" cy="730" r="13"/><circle class="dot red" cx="340" cy="750" r="13"/><circle class="dot red" cx="500" cy="730" r="13"/>
+        <circle class="dot red" cx="160" cy="590" r="13"/><circle class="dot red" cx="300" cy="555" r="13"/><circle class="dot red" cx="520" cy="590" r="13"/>
+        <text class="lbl" x="20" y="515">每隊最多 11 人</text>
+      </g>
+      <g class="hl" data-k="center"><circle class="glow" cx="340" cy="525" r="91.5"/><text class="lbl" x="440" y="470">9.15 公尺</text></g>
+      <g class="hl" data-k="touch"><rect class="glow" x="-8" y="0" width="16" height="1050"/><text class="lbl" x="22" y="300">邊線</text></g>
+      <g class="hl" data-k="offside">
+        <line x1="0" y1="800" x2="680" y2="800" stroke="#f3d99e" stroke-width="5" stroke-dasharray="18 12"/>
+        <circle class="dot blue" cx="300" cy="650" r="13"/><text class="lbl" x="150" y="640">傳球</text>
+        <circle class="dot blue" cx="470" cy="840" r="15"/><text class="lbl" x="494" y="870">A</text>
+        <circle class="dot red" cx="230" cy="800" r="13"/><circle class="dot red" cx="400" cy="780" r="13"/><circle class="dot gk" cx="340" cy="1025" r="13"/>
+        <text class="lbl" x="20" y="836">倒數第二名對手</text>
+      </g>
+      <g class="hl" data-k="wall">
+        <circle cx="340" cy="760" r="91.5" fill="none" stroke="#f3d99e" stroke-width="4" stroke-dasharray="10 10"/>
+        <circle class="dot red" cx="295" cy="851" r="13"/><circle class="dot red" cx="325" cy="853" r="13"/><circle class="dot red" cx="355" cy="853" r="13"/><circle class="dot red" cx="385" cy="851" r="13"/>
+        <text class="lbl" x="420" y="700">9.15 公尺</text><text class="lbl" x="410" y="880">人牆</text>
+      </g>
+      <g class="hl" data-k="box"><rect class="glow" x="138.4" y="885" width="403.2" height="165"/><path class="glow" d="M267 885 A91.5 91.5 0 0 1 413 885 Z"/><text class="lbl" x="150" y="870">罰球區</text></g>
+      <g class="hl" data-k="corner"><path class="glow" d="M680 1010 A40 40 0 0 1 640 1050 L680 1050Z"/><text class="lbl" x="520" y="1000">角球區</text></g>
+      <g class="hl" data-k="goalarea"><rect class="glow" x="248.4" y="995" width="183.2" height="55"/><text class="lbl" x="440" y="985">球門區</text></g>
+      <g class="hl" data-k="board"><rect x="-36" y="470" width="120" height="70" rx="6" fill="#222" stroke="#fff" stroke-width="3"/><text x="24" y="518" text-anchor="middle" font-family="Arial" font-weight="700" font-size="34" fill="#7cff6b">+ 補時</text></g>
+      <g class="hl" data-k="pk"><circle class="dot gk" cx="340" cy="1040" r="13"/><circle class="dot red" cx="340" cy="525" r="13"/><circle class="dot red" cx="300" cy="525" r="13"/><circle class="dot blue" cx="380" cy="525" r="13"/><circle class="dot blue" cx="420" cy="525" r="13"/><text class="lbl" x="440" y="480">其他球員在中圈等</text></g>
+
+      <g class="hl" data-k="shot">
+        <path d="M290 770 Q330 930 352 1060" fill="none" stroke="#f3d99e" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round"/>
+        <circle class="dot red" cx="276" cy="752" r="15"/>
+        <circle class="dot gk" cx="405" cy="1035" r="15"/><path d="M392 1022 L380 1010 M418 1022 L430 1008" stroke="#e0b13c" stroke-width="7" stroke-linecap="round"/>
+        <rect class="glow" x="303" y="1050" width="73" height="22"/>
+        <text class="goaltxt" x="430" y="960">GOAL!</text>
+      </g>
+      <!-- 守門員站在下方球門前；裁判站在犯規位置旁 -->
+      <image class="hl" data-k="gk" href="assets/story/goalkeeper.webp" x="285" y="940" width="110" height="114"/>
+      <g class="hl" data-k="gk"><text class="lbl" x="420" y="950">守門員</text></g>
+      <image class="hl" data-k="ref" href="assets/story/redcard.webp" x="440" y="640" width="90" height="130"/>
+      <!-- 球 -->
+      <g id="pball" style="transform:translate(340px,525px)"><g id="pballSpin"><g transform="scale(1.45)"><circle r="13" fill="url(#leather)" stroke="#2d2c28" stroke-width="2"/><path d="M0-5 L5-1.5 3 4.5 -3 4.5 -5-1.5Z" fill="#2d2c28"/><path d="M0-13 0-5 M5-1.5 12-4 M3 4.5 7 11 M-3 4.5 -7 11 M-5-1.5 -12-4" stroke="#2d2c28" stroke-width="1.6"/></g></g></g>
+    </svg>
+    <span class="tag8" data-k="eight">8 秒</span>
+  </div>
+
+  <div class="rbeats">
+    <div class="rbeat" data-ball="340,525" data-k="goals"><span class="rlaw">第 1 支 · 比賽場地</span><span class="box">球門是白色的，寬 7.32 公尺、高 2.44 公尺。<small>球要完全越過球門線，才算進球。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=_2Eq6lJ6uBM" target="_blank" rel="noopener noreferrer">看「比賽場地」</a></div>
+    <div class="rbeat" data-ball="340,525" data-k="team"><span class="rlaw">第 3 支 · 球員</span><span class="box">每隊最多 11 人上場，其中一人必須是守門員。<small>一隊少於 7 人，比賽就不能開始或繼續。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=neazaxCd-M4" target="_blank" rel="noopener noreferrer">看「球員」</a></div>
+    <div class="rbeat" data-ball="340,525" data-k="center"><span class="rlaw">第 8 支 · 開始比賽</span><span class="box">中場開球時，對手要離球至少 9.15 公尺。<small>墜球時，除了接球球員，其他人都要退後 4 公尺。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=AP3VnRGNn5c" target="_blank" rel="noopener noreferrer">看「開始與重開比賽」</a></div>
+    <div class="rbeat" data-ball="-16,700" data-k="touch"><span class="rlaw">第 9 支 · 出界了沒？</span><span class="box">球要「整個」越過邊線或球門線才算出界，地面、空中都一樣。<small>只壓到一點點線，還是在比賽中。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=HsHl4lugo6k" target="_blank" rel="noopener noreferrer">看「球在比賽中及外」</a></div>
+    <div class="rbeat" data-ball="30,690" data-k="touch"><span class="rlaw">第 15 支 · 擲球入場</span><span class="box">界外球直接丟進對方球門，不算進球，改判球門球。<small>要是丟進自家球門，則判對方角球。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=SMiKiETswpM" target="_blank" rel="noopener noreferrer">看「擲球入場」</a></div>
+    <div class="rbeat" data-ball="300,650" data-k="offside"><span class="rlaw">第 11 支 · 越位</span><span class="box">隊友傳球的那一刻，A 的頭、身體或腳比球和倒數第二名對手更靠近球門，就在越位位置。<small>手不算。直接接到界外球、角球或球門球，則不會越位。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=AI_DgLz_jFY" target="_blank" rel="noopener noreferrer">看「越位」</a></div>
+    <div class="rbeat" data-ball="380,760" data-k="ref"><span class="rlaw">第 12 支 · 犯規與紅黃牌</span><span class="box">手觸球不是碰到就算。<small>要看是不是蓄意，或手臂讓身體不自然地變大。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=qVHbpXZaw1w" target="_blank" rel="noopener noreferrer">看「犯規及不正當行為」</a></div>
+    <div class="rbeat" data-ball="340,760" data-k="wall"><span class="rlaw">第 13 支 · 自由球</span><span class="box">裁判沒舉手是直接自由球，可以直接射門；單手高舉過頭是間接自由球，要碰到別人才算進球。<small>對手離球至少 9.15 公尺；人牆 3 人以上時，進攻方要離牆 1 公尺。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=Zl8kivUPk8E" target="_blank" rel="noopener noreferrer">看「自由球」</a></div>
+    <div class="rbeat" data-ball="340,940" data-k="box"><span class="rlaw">第 14 支 · 罰球點球</span><span class="box">除了主罰者和守門員，其他人都要在罰球區外，離罰球點至少 9.15 公尺。<small>完成助跑後不能做假動作，否則會被黃牌警告。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=W3KJwuEmz2k" target="_blank" rel="noopener noreferrer">看「罰球點球」</a></div>
+    <div class="rbeat" data-ball="388,996" data-k="gk eight"><span class="rlaw">第 5 支 · 裁判</span><span class="box">守門員用手持球不能超過 8 秒。<small>裁判會舉手倒數最後 5 秒，超時就判給對方角球。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=mAEIoRm60z4" target="_blank" rel="noopener noreferrer">看「裁判」</a></div>
+    <div class="rbeat" data-ball="668,1038" data-k="corner"><span class="rlaw">第 17 支 · 角球</span><span class="box">角球可以直接射門得分！<small>但只有射進對方球門才算。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=r2MOkjPDzyY" target="_blank" rel="noopener noreferrer">看「角球」</a></div>
+    <div class="rbeat" data-ball="300,1020" data-k="goalarea"><span class="rlaw">第 16 支 · 球門球</span><span class="box">球放定，由守方在球門區內任一點踢出。<small>球被踢到、明顯移動，比賽就正式開始。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=FejpZNqzoKg" target="_blank" rel="noopener noreferrer">看「球門球」</a></div>
+    <div class="rbeat" data-ball="340,525" data-k="board"><span class="rlaw">第 7 支 · 比賽時間</span><span class="box">時間到了還不吹哨？因為有補時。<small>替補、受傷檢查、慶祝進球用掉的時間，裁判會補回來；第四裁判負責舉牌告訴大家補幾分鐘。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=Qyk5Wv8RpJg" target="_blank" rel="noopener noreferrer">看「比賽時間」</a></div>
+    <div class="rbeat" data-ball="340,940" data-k="pk"><span class="rlaw">第 10 支 · 決定勝負</span><span class="box">PK 大戰前，裁判先擲硬幣選球門，再擲一次決定誰先踢。<small>比賽中的黃牌紀錄不會帶進 PK 大戰。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=kEPbnlkJhuY" target="_blank" rel="noopener noreferrer">看「決定勝負」</a></div>
+    <div class="rbeat" data-ball="352,1066" data-from="290,770" data-k="shot"><span class="rlaw">最後一擊 · 射門！</span><span class="box">球整個越過球門線，才算進球！<small>從中圈到球門，17 支短片你看懂幾支了？</small></span></div>
+  </div>
+</section>
+
+<!-- ============ 第三部：五大聯賽 ============ -->
+<style>
+.stop{position:relative;padding:clamp(70px,10vw,130px) max(5vw,16px);color:#fff;background:var(--c);overflow:hidden}
+.stop::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff08 0 90px,transparent 90px 180px);pointer-events:none}
+.stop-in{position:relative;z-index:2;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,70px);align-items:center}
+.stop.rev .seal{order:2}
+.seal{position:relative;aspect-ratio:1;border-radius:50%;background:#fff;border:10px solid #ffffff55;outline:2px solid #ffffff99;outline-offset:10px;display:grid;place-items:center;box-shadow:0 18px 40px #0004;opacity:0;transform:scale(.85) rotate(-6deg);transition:opacity .7s,transform .7s}
+.seal img{width:66%;height:66%;object-fit:contain}
+.seal .stamp{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--brown);color:#fff;font:900 .9375rem/1 var(--serif);padding:10px 16px;white-space:nowrap;letter-spacing:.1em}
+.copy{opacity:0;transform:translateY(24px);transition:opacity .7s .1s,transform .7s .1s}
+.stop.in .seal{opacity:1;transform:none}
+.stop.in .copy{opacity:1;transform:none}
+.stop .no{font:700 .875rem/1 var(--sans);letter-spacing:.28em;color:#ffffffb3}
+.stop h2{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:900;margin:12px 0 6px;letter-spacing:.04em}
+.stop .en{font:600 1rem/1 Georgia,serif;font-style:italic;color:#ffffffb3}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 16px}
+.keys span{border:1px solid #ffffff80;padding:4px 12px;font-weight:700;font-size:.9375rem;border-radius:2px}
+.stop p{margin:0 0 18px;color:#fffffff0;max-width:34em}
+.sticker{display:block;background:var(--paper);color:var(--brown);padding:16px 18px;max-width:30em;transform:rotate(-1.2deg);box-shadow:6px 6px 0 #0003;margin-bottom:18px}
+.sticker b{display:block;font:900 .875rem/1 var(--sans);letter-spacing:.14em;color:var(--olive);margin-bottom:8px}
+.sticker span{font:700 1.05rem/1.7 var(--serif)}
+.stars{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:.9375rem}
+.stars em{font-style:normal;background:#ffffff26;padding:4px 10px;border-radius:2px}
+.lwatch{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:44px;padding:8px 16px;background:#fff;color:var(--brown);text-decoration:none;font:700 .9375rem/1 var(--sans);border-radius:2px}
+.lwatch::before{content:"";border-left:9px solid currentColor;border-block:6px solid transparent}
+.lwatch:hover{background:var(--paper)}
+.hop{position:relative;height:42vh;display:grid;place-items:center;background:var(--paper)}
+.hop p{position:relative;z-index:2;margin:0;background:var(--paper);padding:6px 18px;font:700 clamp(1.1rem,2.6vw,1.5rem)/1.6 var(--serif);color:var(--brown)}
+.hop p small{display:block;font:700 .8125rem/1.4 var(--sans);letter-spacing:.24em;color:var(--olive);text-align:center}
+@media(max-width:760px){.stop{padding-right:54px}#rollball{width:40px;height:40px;margin:-20px 0 0 -20px}.stop-in{grid-template-columns:1fr}.stop.rev .seal{order:0}.seal{width:min(64vw,260px);margin:0 auto 18px}}
+</style>
+<div class="part part--night" id="part3"><p><small>第三部</small>五個國家，五種踢法<span>終場哨響，球從球門滾出來，一路飛到歐洲。英格蘭、西班牙、德國、義大利、法國的頂級男子足球聯賽，就是五大聯賽。</span></p></div>
+<section class="stop" id="epl" style="--c:#3d195b">
+  <div class="stop-in">
+    <div class="seal"><img loading="lazy" decoding="async" src="assets/story/league-premier.webp" alt="英超標誌風格的紫色獅子插圖"><span class="stamp">第一站 · 英格蘭</span></div>
+    <div class="copy">
+      <span class="no">STOP 1 / 5</span>
+      <h2>英格蘭超級聯賽</h2><span class="en">Premier League</span>
+      <div class="keys"><span>接球空間</span><span>攻防轉換</span></div>
+      <p>看英超時，可以留意球員在接球前怎麼找空間，以及失去球權後的逼搶。邊路突破、快速反擊到定位球，不同球隊有不同的進攻方法。</p>
+      <span class="sticker"><b>冷知識</b><span>你一定聽過的「Big 6」豪門：曼聯、曼城、切爾西、阿森納、利物浦和熱刺。</span></span>
+      <div class="stars">代表球星<em>進球機器 哈蘭德</em><em>創造大師 費爾南德斯</em></div>
+      <a class="lwatch" href="https://www.youtube.com/watch?v=ikM-KCzl1wQ" target="_blank" rel="noopener noreferrer">看英超介紹</a>
+    </div>
+  </div>
+</section>
+<div class="hop"><p><small>NEXT</small>下一站：西班牙</p></div>
+
+<section class="stop rev" id="laliga" style="--c:#c2362f">
+  <div class="stop-in">
+    <div class="seal"><img loading="lazy" decoding="async" src="assets/story/league-laliga.webp" alt="西甲標誌風格的紅色圖形"><span class="stamp">第二站 · 西班牙</span></div>
+    <div class="copy">
+      <span class="no">STOP 2 / 5</span>
+      <h2>西班牙甲級聯賽</h2><span class="en">La Liga</span>
+      <div class="keys"><span>控球節奏</span><span>邊路突破</span></div>
+      <p>看西甲時，可以留意中場怎麼用短傳調整節奏，邊鋒又怎麼用假動作、變速和內切製造空間。</p>
+      <span class="sticker"><b>必看一戰</b><span>皇家馬德里對上巴塞隆納，叫做「國家德比」，是每個賽季必看的巔峰之戰。</span></span>
+      <div class="stars">代表球星<em>頂尖前鋒 姆巴佩</em><em>天才少年 亞馬爾</em></div>
+      <a class="lwatch" href="https://www.youtube.com/watch?v=2vh6gLm6Rmc" target="_blank" rel="noopener noreferrer">看西甲介紹</a>
+    </div>
+  </div>
+</section>
+<div class="hop"><p><small>NEXT</small>下一站：德國</p></div>
+
+<section class="stop" id="bundesliga" style="--c:#8f1d22">
+  <div class="stop-in">
+    <div class="seal"><img loading="lazy" decoding="async" src="assets/story/league-bundesliga.webp" alt="德甲標誌風格的紅底白色踢球剪影"><span class="stamp">第三站 · 德國</span></div>
+    <div class="copy">
+      <span class="no">STOP 3 / 5</span>
+      <h2>德國甲級聯賽</h2><span class="en">Bundesliga</span>
+      <div class="keys"><span>快速推進</span><span>前場跑位</span></div>
+      <p>看德甲時，可以留意搶回球權後的快速推進、前鋒的跑位，以及守門員怎麼參與後場傳球。拜仁慕尼黑和多特蒙德，都是常見的入門選擇。</p>
+      <span class="sticker"><b>冷知識</b><span>著名的「50+1」制度，讓球隊真正屬於球迷，而不是金主。</span></span>
+      <div class="stars">代表球星<em>頂尖神射手 哈里·凱恩</em></div>
+      <a class="lwatch" href="https://www.youtube.com/watch?v=-sQf5PtxS1I" target="_blank" rel="noopener noreferrer">看德甲介紹</a>
+    </div>
+  </div>
+</section>
+<div class="hop"><p><small>NEXT</small>下一站：義大利</p></div>
+
+<section class="stop rev" id="seriea" style="--c:#1b5fae">
+  <div class="stop-in">
+    <div class="seal"><img loading="lazy" decoding="async" src="assets/story/league-seriea.webp" alt="義甲標誌風格的藍色幾何圖形"><span class="stamp">第四站 · 義大利</span></div>
+    <div class="copy">
+      <span class="no">STOP 4 / 5</span>
+      <h2>義大利甲級聯賽</h2><span class="en">Serie A</span>
+      <div class="keys"><span>防線站位</span><span>插上進攻</span></div>
+      <p>有「小世界盃」之稱，是防守與戰術的殿堂。看義甲時，可以留意防線的站位、盯人與補位；進攻端則看邊後衛插上、中場前進，以及前鋒怎麼拉開防守。</p>
+      <span class="sticker"><b>看球衣</b><span>每拿 10 次冠軍，就能在球衣上繡一顆金星：尤文圖斯 3 顆、國米 2 顆、AC 米蘭 1 顆。</span></span>
+      <div class="stars">代表球星<em>中場大師 莫德里奇</em><em>邊路推進 萊奧</em><em>盤帶與傳球 耶爾德茲</em></div>
+      <a class="lwatch" href="https://www.youtube.com/watch?v=ykQ1CmBEgk0" target="_blank" rel="noopener noreferrer">看義甲介紹</a>
+    </div>
+  </div>
+</section>
+<div class="hop"><p><small>NEXT</small>最後一站：法國</p></div>
+
+<section class="stop" id="ligue1" style="--c:#14294a">
+  <div class="stop-in">
+    <div class="seal"><img loading="lazy" decoding="async" src="assets/story/league-ligue1.webp" alt="法甲 Ligue 1 標誌"><span class="stamp">第五站 · 法國</span></div>
+    <div class="copy">
+      <span class="no">STOP 5 / 5</span>
+      <h2>法國甲級聯賽</h2><span class="en">Ligue 1</span>
+      <div class="keys"><span>一對一</span><span>位置流動</span></div>
+      <p>看法甲時，可以留意邊路的一對一、對抗後怎麼護球，以及年輕球員的跑位。以登貝萊為例，左右腳都能處理球，讓防守者很難預測他要走外線還是內切。</p>
+      <span class="sticker"><b>為什麼要看</b><span>被稱為「超級新星搖籃」，想在球星成名前先認識他們，就看法甲。</span></span>
+      <div class="stars">代表球員<em>速度極快 登貝萊</em><em>年輕新銳 巴爾科拉</em></div>
+      <a class="lwatch" href="https://www.youtube.com/watch?v=kr-rPsLtphQ" target="_blank" rel="noopener noreferrer">看法甲介紹</a>
+    </div>
+  </div>
+</section>
+
+
+<div class="part part--end" id="finish"><p><small>終點</small>一百年、一場比賽、五個國家<span>球停在這裡。下面是給想多看一點的你。</span></p></div>
+
+<!-- ============ 延伸：翻牌、人物、比較表、觀賽、測驗 ============ -->
+<style>
+.band{padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:38px}
+.sec-head .box{font-size:clamp(1.2rem,3vw,1.8rem)}
+.sec-head p{color:var(--muted);margin:16px auto 0;max-width:34em}
+.facts{background:var(--grass);background-image:radial-gradient(#ffffff10 1px,transparent 1.5px);background-size:9px 9px}
+.facts .sec-head p{color:#f1e9d6}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.flip{display:block;width:100%;perspective:900px;min-height:300px;border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip-in{display:block;position:relative;width:100%;height:100%;min-height:300px;transition:transform .6s;transform-style:preserve-3d}
+.flip[aria-pressed=true] .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;width:100%;backface-visibility:hidden;padding:22px 20px;display:flex;flex-direction:column;border-radius:4px}
+.front{background:var(--paper);box-shadow:6px 6px 0 #2d2c2840}
+.front .law{font:700 .875rem/1.5 var(--sans);color:var(--muted)}
+.front h3{font-size:1.3rem;color:var(--brown);margin:10px 0 auto}
+.front .ans{font:900 1.7rem/1 var(--serif);color:var(--olive)}
+.front .tap{font-size:.8125rem;color:var(--muted);margin-top:8px}
+.back{background:var(--brown);color:#fbf3e4;transform:rotateY(180deg);font-size:.9375rem;line-height:1.8}
+.back strong{font:900 1.15rem/1.4 var(--serif);margin-bottom:8px;color:#f3d99e}
+.flip:focus-visible{outline:3px solid #f3d99e;outline-offset:4px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.flip,.flip-in{min-height:250px}}
+.band{padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:38px}
+.sec-head .box{font-size:clamp(1.2rem,3vw,1.8rem)}
+.sec-head p{color:var(--muted);margin:16px auto 0;max-width:34em}
+.facts2{background:var(--brown)}
+.facts2 .sec-head .box{background:var(--paper);color:var(--brown)}
+.facts2 .sec-head p{color:#eadcc6}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.flip{display:block;width:100%;perspective:900px;min-height:300px;border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip-in{display:block;position:relative;width:100%;height:100%;min-height:300px;transition:transform .6s;transform-style:preserve-3d}
+.flip[aria-pressed=true] .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;width:100%;backface-visibility:hidden;padding:22px 20px;display:flex;flex-direction:column;border-radius:4px}
+.front{background:var(--paper)}
+.front .q{font:700 .875rem/1.5 var(--sans);color:var(--muted)}
+.front h3{font-size:1.3rem;color:var(--brown);margin:10px 0 auto}
+.front .ans{font:900 1.7rem/1 var(--serif);color:#b8473a}
+.front .tap{font-size:.8125rem;color:var(--muted);margin-top:8px}
+.back{background:var(--olive);color:#fff;transform:rotateY(180deg);font-size:.9375rem;line-height:1.8}
+.back strong{font:900 1.15rem/1.4 var(--serif);margin-bottom:8px}
+.flip:focus-visible{outline:3px solid #f3d99e;outline-offset:4px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.flip,.flip-in{min-height:240px}}
+.people{background:var(--paper2)}
+.rail-wrap{position:relative}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 20px;scrollbar-width:thin}
+.person{flex:0 0 min(78vw,280px);scroll-snap-align:start;background:var(--paper);padding:22px 20px 20px;box-shadow:5px 5px 0 #3b2a2026;display:flex;flex-direction:column;gap:6px}
+.jersey{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:900 1.5rem/1 var(--serif);color:#fff;background:var(--c,#6c8a4b);margin-bottom:8px}
+.person .era-y{font:700 .8125rem/1 var(--sans);color:var(--olive);letter-spacing:.1em}
+.person h3{font-size:1.25rem;color:var(--brown)}
+.person p{margin:4px 0 0;font-size:.9375rem;color:var(--muted);line-height:1.75}
+.rail-btns{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.rail-btns button{min-width:44px;min-height:44px;border:0;background:var(--brown);color:#fff;font:700 1.1rem/1 var(--sans);cursor:pointer;border-radius:2px}
+.rail-btns button:hover{background:var(--olive)}
+.band{padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:34px}
+.sec-head .box{font-size:clamp(1.2rem,3vw,1.8rem)}
+.sec-head p{color:var(--muted);margin:16px auto 0;max-width:34em}
+.compare{background:var(--paper)}
+table{width:100%;border-collapse:collapse;background:#fffaf0;box-shadow:6px 6px 0 #3b2a201f}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid #e2d6bf;vertical-align:top;font-size:.9375rem}
+th{font:700 .875rem/1.4 var(--sans);color:var(--muted);background:#f3e8d2}
+td:first-child{font:900 1.05rem/1.4 var(--serif);color:var(--brown);white-space:nowrap}
+td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
+.watchall{text-align:center;margin-top:26px}
+.watchall a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;background:var(--brown);color:#fff;text-decoration:none;font:700 1rem/1 var(--sans);border-radius:2px}
+.watchall a:hover{background:var(--olive)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #e2d6bf}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font:700 .8125rem/1.6 var(--sans)}.stack td:first-child{padding-inline-start:12px}.stack td:first-child::before{display:none}}
+.where{background:#2f3350;color:#fff}
+.where .sec-head .box{background:var(--paper);color:var(--brown)}
+.where .sec-head p{color:#ffffffc0}
+.plats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:760px;margin:0 auto}
+.plat{display:flex;flex-direction:column;gap:6px;padding:22px;background:#ffffff12;border:1px solid #ffffff30;text-decoration:none;color:#fff;border-radius:2px}
+.plat:hover{background:#ffffff22}
+.plat strong{font:900 1.4rem/1.3 var(--serif)}
+.plat span{font-size:.875rem;color:#ffffffb3}
+.where .note{max-width:760px;margin:18px auto 0;text-align:center;font-size:.875rem;color:#ffffffa6}
+@media(max-width:520px){.plats{grid-template-columns:1fr}}
+.quiz{background:var(--paper)}
+.quiz .wrap{max-width:760px}
+.q{background:#fffaf0;padding:22px 22px 18px;margin-bottom:18px;box-shadow:5px 5px 0 #3b2a201f}
+.q h3{text-wrap:wrap;font-size:1.15rem;color:var(--brown);margin-bottom:12px}
+.q h3 span{color:var(--olive);margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts button{min-height:48px;border:1px solid #cdbfa6;background:#fff;font:600 1rem/1.4 var(--sans);color:var(--ink);cursor:pointer;border-radius:2px;padding:8px}
+.opts button:hover:not(:disabled){border-color:var(--olive)}
+.opts button.ok{background:var(--olive);border-color:var(--olive);color:#fff}
+.opts button.no{background:#f1ddd2;border-color:#b06b4f;color:#7a3b25}
+.opts button:disabled{cursor:default}
+.fb{margin:10px 0 0;font-size:.9375rem;color:var(--muted);min-height:1.6em}
+.score{text-align:center;margin-top:26px}
+.score strong{font:900 1.6rem/1.4 var(--serif);color:var(--brown);display:block}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;background:var(--brown);color:#fff;text-decoration:none;font:700 1rem/1 var(--sans);letter-spacing:.08em;margin-top:14px;border-radius:2px}
+.cta:hover{background:var(--olive)}
+.cta{margin:14px 6px 0}.cta--line{background:transparent;color:var(--brown);border:1px solid var(--brown)}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.credits{background:#2d2c28;color:#ffffffb3;font-size:.9375rem}
+.credits .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;align-items:start}
+.credits h2{color:#fff;font-size:1.4rem;margin-bottom:10px}
+.credits dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.credits dt{color:#ffffff80}
+.credits dd{margin:0;color:#fff}
+.credits a{color:#c9dbb0}
+.credits .back{display:inline-flex;min-height:44px;align-items:center;padding:8px 18px;border:1px solid #ffffff40;text-decoration:none;color:#fff;margin-top:14px;border-radius:2px}
+@media(max-width:760px){.credits .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band facts" id="facts">
+  <div class="wrap">
+    <div class="sec-head"><span class="box">你知道嗎？四個常被搞混的地方</span><p>點一下卡片，翻到背面看答案。</p></div>
+    <div class="cards">
+      <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="face front"><span class="law">1954、1958 亞運</span><h3>拿金牌的「港腳」是誰？</h3><span class="ans">香港球員！</span><span class="tap">點我翻面</span></span><span class="face back"><strong>代表隊的名義與球員來源，要一起看</strong>兩屆亞運金牌，是以香港球員為主的中華民國代表隊拿下的。「港腳」指的就是這些來自香港的球員，李惠堂也參與了組隊與教練工作。</span></span></button>
+      <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="face front"><span class="law">1934 vs 1940</span><h3>去日本比賽，是同一次嗎？</h3><span class="ans">兩次不同！</span><span class="tap">點我翻面</span></span><span class="face back"><strong>一次交流，一次正式大會</strong>1934 年長老教中學赴日，和神戶一中、廣島一中交流比賽；1940 年長榮中學是拿下全島冠軍後，代表臺灣到南甲子園參加正式全國大賽。</span></span></button>
+      <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="face front"><span class="law">1974 - 1989</span><h3>為什麼跑去大洋洲踢？</h3><span class="ans">被逐出亞足聯！</span><span class="tap">點我翻面</span></span><span class="face back"><strong>大洋洲流浪，其實分好幾段</strong>1974 年中華足協被逐出亞洲足球聯盟，代表隊一度轉往大洋洲參賽，直到 1989 年以「中華台北」名義重返亞足聯。期間的組織身分與參賽方向並非始終相同。</span></span></button>
+      <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="face front"><span class="law">1977 vs 1978</span><h3>木蘭在臺北贏的是什麼盃？</h3><span class="ans">亞洲盃冠軍！</span><span class="tap">點我翻面</span></span><span class="face back"><strong>亞洲盃和邀請賽，是兩項比賽</strong>1977 年木蘭女足在臺北贏得第二屆亞洲盃女子足球賽冠軍；1978 年臺北另外舉辦首屆世界女子足球邀請賽，邀請多國女子球隊來臺比賽。</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="band facts2" id="myths">
+  <div class="wrap">
+    <div class="sec-head"><span class="box">場邊最常聽到的四句誤會</span><p>點一下卡片，看看規則怎麼說。</p></div>
+    <div class="cards">
+      <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="face front"><span class="q">「球碰到手了！」</span><h3>碰到手就一定是手球？</h3><span class="ans">不一定！</span><span class="tap">點我翻面</span></span><span class="face back"><strong>要看蓄意和手臂位置</strong>不是碰到手就算，而是要蓄意，或是手讓身體不自然地變大，才算犯規。</span></span></button>
+      <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="face front"><span class="q">「他前面還有守門員啊！」</span><h3>前面有守門員就不越位？</h3><span class="ans">不對！</span><span class="tap">點我翻面</span></span><span class="face back"><strong>比的是倒數第二名對手</strong>傳球那一刻，要和足球、倒數第二名對手比誰更靠近球門線，不是只數前面有沒有守門員。</span></span></button>
+      <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="face front"><span class="q">「領先還補什麼時？」</span><h3>只有平手才會補時？</h3><span class="ans">不是！</span><span class="tap">點我翻面</span></span><span class="face back"><strong>補時是補回流失的時間</strong>替補、受傷檢查、慶祝進球消耗的時間，裁判都可能補回來，和比分是不是平手無關，也不同於延長賽。</span></span></button>
+      <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="face front"><span class="q">「直接踢進去就好！」</span><h3>間接自由球直接進門算嗎？</h3><span class="ans">不算！</span><span class="tap">點我翻面</span></span><span class="face back"><strong>要先碰到別人</strong>間接自由球沒碰到其他人就飛進球門，進球不算，改判對方球門球。</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="band people" id="people">
+  <div class="wrap">
+    <div class="sec-head"><span class="box">球場上的人，你認識幾位？</span><p>左右滑動，或用下面的箭頭。</p></div>
+    <div class="rail-wrap">
+      <div class="rail" id="rail" tabindex="0" aria-label="人物列表">
+        <article class="person"><span class="jersey" style="--c:#8a5428">萬</span><span class="era-y">1914</span><h3>萬榮華</h3><p>英國宣教士，出任臺南長老教中學校長，在校園推廣英式足球。</p></article>
+        <article class="person"><span class="jersey" style="--c:#5c6b8a">河</span><span class="era-y">1924</span><h3>河瀨半四郎</h3><p>臺北二中校長，把足球定為學校著重推動的「校技」。</p></article>
+        <article class="person"><span class="jersey" style="--c:#6c8a4b">李</span><span class="era-y">1950 年代</span><h3>李惠堂</h3><p>參與中華民國足球代表隊的組隊與教練工作。</p></article>
+        <article class="person"><span class="jersey" style="--c:#3b2a20">陳</span><span class="era-y">1960 - 70 年代</span><h3>陳光雄</h3><p>本土球員培育與選拔持續發展時期的代表人物。</p></article>
+        <article class="person"><span class="jersey" style="--c:#a0522d">周</span><span class="era-y">1980 年代後期</span><h3>周台英</h3><p>赴西德球隊效力，是臺灣選手旅外發展的重要紀錄。</p></article>
+        <article class="person"><span class="jersey" style="--c:#2f6b7a">陳</span><span class="era-y">2009 - 2011</span><h3>陳昌源</h3><p>華裔職業球員，受徵召加入代表隊，2011 年對馬來西亞踢進十二碼。</p></article>
+        <article class="person"><span class="jersey" style="--c:#7a5c8a">陳</span><span class="era-y">2012</span><h3>陳柏良</h3><p>加盟深圳紅鑽，前往中國聯賽發展職業生涯。</p></article>
+      </div>
+      <div class="rail-btns"><button type="button" id="prev" aria-label="上一位">←</button><button type="button" id="next" aria-label="下一位">→</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band compare">
+  <div class="wrap">
+    <div class="sec-head"><span class="box">五大聯賽，一張表比一比</span><p>還不知道要先看哪一個？挑一個你最想看的看點。</p></div>
+    <table class="stack">
+      <thead><tr><th>聯賽</th><th>看點</th><th>先記住這件事</th><th>代表球星</th></tr></thead>
+      <tbody>
+        <tr><td><i style="--c:#3d195b"></i>英超</td><td>接球空間、攻防轉換</td><td>Big 6 豪門</td><td>哈蘭德、費爾南德斯</td></tr>
+        <tr><td><i style="--c:#c2362f"></i>西甲</td><td>控球節奏、邊路突破</td><td>國家德比：皇馬 vs 巴薩</td><td>姆巴佩、亞馬爾</td></tr>
+        <tr><td><i style="--c:#8f1d22"></i>德甲</td><td>快速推進、前場跑位</td><td>50+1 制度</td><td>哈里·凱恩</td></tr>
+        <tr><td><i style="--c:#1b5fae"></i>義甲</td><td>防線站位、插上進攻</td><td>10 冠一顆金星</td><td>莫德里奇、萊奧、耶爾德茲</td></tr>
+        <tr><td><i style="--c:#14294a"></i>法甲</td><td>一對一、位置流動</td><td>超級新星搖籃</td><td>登貝萊、巴爾科拉</td></tr>
+      </tbody>
+    </table>
+    <div class="watchall"><a href="https://www.youtube.com/watch?v=vktjlaI_xu4" target="_blank" rel="noopener noreferrer">看五大聯賽總覽影片</a></div>
+  </div>
+</section>
+<section class="band where">
+  <div class="wrap">
+    <div class="sec-head"><span class="box">想看比賽，要去哪裡找？</span><p>先到平台查聯賽與賽程，再確認臺灣地區能不能看。</p></div>
+    <div class="plats">
+      <a class="plat" href="https://eltaott.tv/" target="_blank" rel="noopener noreferrer"><strong>愛爾達 ELTA</strong><span>eltaott.tv</span></a>
+      <a class="plat" href="https://www.dazn.com/" target="_blank" rel="noopener noreferrer"><strong>DAZN</strong><span>dazn.com</span></a>
+    </div>
+    <p class="note">轉播權與方案會隨賽季調整，以平台公告為準。</p>
+  </div>
+</section>
+
+
+<!-- ============ 小測驗 ============ -->
+<section class="band quiz" id="quiz">
+  <div class="wrap">
+    <div class="sec-head"><span class="box">走完三段旅程，考考你</span><p>每次從題庫隨機抽六題，每一部各兩題。</p></div>
+    <div id="qbox"></div>
+    <div class="rank" id="rank" hidden aria-live="polite"></div>
+    <div class="score"><strong id="score">答對 0 / 6</strong><button type="button" class="cta" id="reroll">換一組題目</button></div>
+  </div>
+</section>
+
+<footer class="pitch-end">
+  <div class="pe-lines" aria-hidden="true"><span class="pe-half"></span><span class="pe-circle"></span></div>
+  <div class="pe-in">
+    <span class="pe-whistle">FULL TIME · 終場</span>
+    <h2><small class="pe-q">答案是</small>「足」夠了解！</h2>
+    <nav class="pe-parts" aria-label="再看一次"><a href="#part1"><small>第一部</small>臺灣足球史</a><a href="#part2"><small>第二部</small>足球規則</a><a href="#part3"><small>第三部</small>五大聯賽</a></nav>
+  </div>
+</footer>
+<button class="totop" type="button" aria-label="回到最上面"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/><path d="M16 10.5l4.3 3.1-1.6 5h-5.4l-1.6-5z" fill="currentColor" opacity=".22"/><path d="M16 23V9.5M10.5 15L16 9.5l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const top = el => el.getBoundingClientRect().top + scrollY;
+  const prog = document.getElementById('prog');
+  const navLinks = [...document.querySelectorAll('.topbar nav a')];
+  const navTargets = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+  const eras = [...document.querySelectorAll('.era')];
+  const match = document.getElementById('match');
+  const pball = document.getElementById('pball');
+  const stops = [...document.querySelectorAll('.stop')];
+
+  // ---------- 第一部：年代文字框與大年份 ----------
+  const beatObs = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('show');
+      const y = e.target.dataset.y;
+      if (y) e.target.closest('.era').querySelector('[data-year]').textContent = y === '2026' ? '今天' : y;
+    }
+  }, { rootMargin: '-35% 0px -35% 0px' });
+  document.querySelectorAll('.beat').forEach(b => reduce ? b.classList.add('show') : beatObs.observe(b));
+
+  // ---------- 第二部：讀到哪一段，球場上的球就移到哪 ----------
+  const rbeats = [...document.querySelectorAll('.rbeat')];
+  const marks = [...document.querySelectorAll('.rstage [data-k]')];
+  const setBeat = b => {
+    rbeats.forEach(x => x.classList.toggle('on', x === b));
+    const [x, y] = b.dataset.ball.split(',').map(Number);
+    if (b.dataset.from && !reduce) {
+      const [fx, fy] = b.dataset.from.split(',').map(Number);
+      pball.style.transition = 'none';
+      pball.style.transform = 'translate(' + fx + 'px,' + fy + 'px)';
+      pball.getBoundingClientRect();
+      pball.style.transition = 'transform .55s cubic-bezier(.5,0,.9,.6)';
+      setTimeout(() => { pball.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }, 260);
+      setTimeout(() => { pball.style.transition = ''; }, 900);
+    } else pball.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    const keys = b.dataset.k.split(' ');
+    marks.forEach(m => m.classList.toggle('show', keys.includes(m.dataset.k)));
+  };
+  const rObs = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) setBeat(e.target); }, { rootMargin: '-45% 0px -45% 0px' });
+  rbeats.forEach(b => rObs.observe(b));
+  setBeat(rbeats[0]);
+  if (reduce) document.getElementById('pballSpin').style.animation = 'none';
+
+  // ---------- 第三部：每一站進場 ----------
+  const sObs = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) e.target.classList.add('in'); }, { rootMargin: '0px 0px -25% 0px' });
+  stops.forEach(s => reduce ? s.classList.add('in') : sObs.observe(s));
+
+  // ---------- 一顆球走完全程 ----------
+  const svg = document.getElementById('track'), trail = document.getElementById('trail'), done = document.getElementById('done'), ball = document.getElementById('rollball');
+  const passes = [...document.querySelectorAll('.pass')];
+  let total = 0, table = [], startY = 0, docks = [], p2 = Infinity, p3 = Infinity;
+
+  // 年代插畫裡那顆球在畫面上的位置（cover 裁切、手機對焦位置、舞台縮放都算進去）
+  const drawnBall = (sec) => {
+    const spot = sec.dataset.ball.split(',').map(Number), img = sec.querySelector('.stage .lay-fg');
+    const r = img.getBoundingClientRect(), cs = getComputedStyle(img);
+    let rw = r.width, rh = r.height, ox = 0, oy = 0;
+    if (cs.objectFit !== 'fill') {
+      const sc = Math.max(r.width / 1536, r.height / 1024); rw = 1536 * sc; rh = 1024 * sc;
+      const px = (parseFloat(img.dataset.px || img.style.getPropertyValue('--px')) / 100) || .5;
+      ox = (r.width - rw) * px; oy = (r.height - rh) * .5;
+    }
+    return { x: r.left + ox + spot[0] * rw, y: r.top + oy + spot[1] * rh, d: spot[2] * rw };
+  };
+  // 球場俯視圖上那顆球
+  const pitchBall = () => { const r = pball.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, d: r.width }; };
+
+  const build = () => {
+    const W = document.documentElement.clientWidth, h = innerHeight, narrow = W < 760;
+    const op = document.querySelector('.opening');
+    startY = top(op) + op.offsetHeight * .78 - 28;
+    let x = W * .5, y = startY, d = 'M' + x + ' ' + y;
+    const curve = (x1, y1) => { const m = (y1 - y) / 2; d += ' C' + x + ' ' + (y + m) + ' ' + x1 + ' ' + (y1 - m) + ' ' + x1 + ' ' + y1; x = x1; y = y1; };
+    let side = 0;
+    for (const el of document.querySelectorAll('.part, .era, .pass, .match, .stop, .hop')) {
+      const y0 = top(el), hh = el.offsetHeight;
+      if (el.classList.contains('era')) { curve(side ? W * .72 : W * .28, y0 + h * .62); side = 1 - side; continue; }
+      if (el.classList.contains('match')) { const mx = narrow ? W * .5 : W * .75; curve(mx, y0 + h * .62); curve(mx, y0 + hh - h * .38); continue; }
+      if (el.classList.contains('stop')) {
+        // 沿著聯賽大圓章外圈滾半圈，不壓到標誌
+        const seal = el.querySelector('.seal'), r = seal.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = top(seal) + r.height / 2, R = r.width / 2 + 26;
+        const right = !narrow && el.classList.contains('rev');
+        curve(cx, cy - R);
+        d += ' A' + R + ' ' + R + ' 0 0 ' + (right ? 1 : 0) + ' ' + cx + ' ' + (cy + R); x = cx; y = cy + R;
+        if (narrow) { const c = el.querySelector('.copy'); curve(W - 24, top(c) + c.offsetHeight * .5); }
+        continue;
+      }
+      if (el.classList.contains('hop')) { curve(narrow ? W - 24 : W * .5, y0 + hh * .5); continue; }
+      curve(W * .5, y0 + hh * .5);
+      if (el.id === 'finish') break;
+    }
+    const endY = y;
+    svg.style.height = (endY + 40) + 'px';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (endY + 40));
+    trail.setAttribute('d', d); done.setAttribute('d', d);
+    total = trail.getTotalLength();
+    table = [];
+    for (let i = 0; i <= 1400; i++) { const l = total * i / 1400; table.push([l, trail.getPointAtLength(l).y]); }
+    // 停靠點：五個年代 + 球場
+    docks = eras.map(sec => ({ t: top(sec), hh: sec.offsetHeight, approach: .55, target: () => drawnBall(sec) }));
+    const mt = top(match), mh = match.offsetHeight;
+    docks.push({ t: mt, hh: mh, approach: Math.min(.5, (h * .5) / Math.max(1, mh - h)), target: () => pitchBall() });
+    docks.sort((a, b) => a.t - b.t);
+    p2 = passes[1] ? top(passes[1]) : Infinity;
+    p3 = passes[2] ? top(passes[2]) + passes[2].offsetHeight * .5 : Infinity;
+    tick();
+  };
+  const lengthAtY = yy => {
+    if (!table.length || yy <= table[0][1]) return 0;
+    let lo = 0, hi = table.length - 1;
+    if (yy >= table[hi][1]) return total;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (table[mid][1] < yy) lo = mid; else hi = mid; }
+    const [l0, y0] = table[lo], [l1, y1] = table[hi];
+    return l0 + (l1 - l0) * ((yy - y0) / Math.max(1e-6, y1 - y0));
+  };
+  const skinFor = yy => yy >= p3 ? 'v3' : yy >= p2 ? 'v2' : 'v1';
+
+  const moveBall = () => {
+    if (!total) return;
+    const h = innerHeight, s = scrollY, fy = s + h * .62;
+    const l = lengthAtY(fy);
+    const pt = trail.getPointAtLength(l);
+    let x = pt.x, y = pt.y - s, scale = 1, op = 1;
+    for (const g of docks) {
+      const span = Math.max(1, g.hh - h), k = (s - g.t) / span;
+      if (k >= 0 && k <= 1) {
+        // 舞台黏住：先滾向畫裡（或球場上）的那顆球，再融進去
+        const b = g.target(k, 0), e = ease(Math.min(1, k / g.approach));
+        const ex = trail.getPointAtLength(lengthAtY(g.t + h * .62)).x;
+        x = lerp(ex, b.x, e); y = lerp(h * .62, b.y, e); scale = lerp(1, b.d / 56, e);
+        op = k < g.approach ? 1 : Math.max(0, 1 - (k - g.approach) / .06);
+        break;
+      }
+      if (k > 1) {
+        // 舞台捲走：從那顆球彈出來，回到路線上
+        const moved = s - (g.t + span), out = moved / (h * .6);
+        if (out < 1) {
+          const b = g.target(1, -moved), e = ease(out);
+          x = lerp(b.x, pt.x, e); y = lerp(b.y, h * .62, e) - Math.sin(Math.PI * out) * h * .12;
+          scale = lerp(b.d / 56, 1, e); op = Math.min(1, out * 5);
+          break;
+        }
+      }
+    }
+    if (fy < startY) { x = pt.x; y = startY - s; }
+    if (l >= total - 1) y = pt.y - s;
+    ball.className = skinFor(fy);
+    done.style.strokeDasharray = l + ' ' + (total + 10);
+    tgt = { x, y, scale, op, rot: s / 30 };
+    if (!glide || !cur) { cur = { ...tgt }; paintBall(); } else if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(follow); }
+  };
+  // 電腦用滑鼠滾輪時，捲動是一格一格跳的；球改成「滑」到目標位置，不跟著跳
+  const glide = !matchMedia('(pointer:coarse)').matches && !reduce;
+  let tgt = null, cur = null, raf = 0, lastT = 0;
+  const paintBall = () => {
+    ball.style.opacity = cur.op;
+    ball.style.transform = 'translate(' + cur.x + 'px,' + cur.y + 'px) scale(' + cur.scale + ')';
+    ball.firstElementChild.style.transform = 'rotate(' + cur.rot + 'rad)';
+  };
+  const follow = now => {
+    const a = 1 - Math.exp(-Math.min(20, Math.max(0, now - lastT)) / 85); lastT = now;
+    let still = true;
+    for (const k of ['x', 'y', 'scale', 'op', 'rot']) {
+      cur[k] += (tgt[k] - cur[k]) * a;
+      if (Math.abs(tgt[k] - cur[k]) > (k === 'x' || k === 'y' ? .3 : .002)) still = false;
+    }
+    if (still) cur = { ...tgt };
+    paintBall();
+    raf = still ? 0 : requestAnimationFrame(follow);
+  };
+
+  const setNav = () => document.documentElement.style.setProperty('--navh', document.querySelector('.topbar').offsetHeight + 'px');
+  setNav(); addEventListener('resize', setNav);
+  const tick = () => {
+    const h = innerHeight, s = scrollY;
+    const max = document.documentElement.scrollHeight - h;
+    prog.style.setProperty('--p', (max > 0 ? s / max * 100 : 0) + '%');
+    eras.forEach(sec => {
+      const r = sec.getBoundingClientRect();
+      const kk = reduce ? 1 : clamp(-r.top / Math.max(1, r.height - h), 0, 1);
+      const st = sec.querySelector('.stage');
+      st.style.setProperty('--k', kk);
+    });
+    let cur = -1;
+    navTargets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < h * .5) cur = i; });
+    navLinks.forEach((a, i) => a.classList.toggle('on', i === cur));
+    // 手機直放：插畫隨捲動由左往右移，一章看完整張
+    const portrait = matchMedia('(max-aspect-ratio:1/1)').matches;
+    eras.forEach(sec => {
+      const r = sec.getBoundingClientRect(), kk = clamp(-r.top / Math.max(1, r.height - h), 0, 1);
+      sec.querySelectorAll('.stage img').forEach(img => {
+        if (!portrait) { img.style.objectPosition = ''; img.style.transform = ''; img.style.transformOrigin = ''; img.dataset.px = ''; return; }
+        // 球滾進畫裡那一刻（k≈.55），畫裡的球剛好在畫面中央
+        const [bx, by] = sec.dataset.ball.split(',').map(Number);
+        const bw = img.offsetWidth, bh = img.offsetHeight;
+        const rw = 1536 * Math.max(bw / 1536, bh / 1024), rh = rw * 1024 / 1536;
+        const pb = clamp((bx * rw - bw / 2) / Math.max(1, rw - bw), 0, 1) * 100;
+        const mode = sec.dataset.pan, a = .55;
+        let px = pb, S = 1;
+        if (mode === 'lr') px = kk < a ? lerp(Math.min(4, pb), pb, kk / a) : lerp(pb, Math.max(96, pb), (kk - a) / (1 - a));
+        else if (mode === 'rl') px = kk < a ? lerp(Math.max(96, pb), pb, kk / a) : lerp(pb, Math.min(4, pb), (kk - a) / (1 - a));
+        else S = lerp(1.7, 1, ease(kk));   // 拉遠：從帶球的球員拉到整座球場
+        img.style.objectPosition = px + '% 50%'; img.dataset.px = px;
+        const ox = (bw - rw) * px / 100, oy = (bh - rh) / 2;
+        img.style.transformOrigin = (ox + bx * rw) + 'px ' + (oy + by * rh) + 'px';
+        img.style.transform = S === 1 ? 'none' : 'scale(' + S + ')';
+      });
+    });
+    moveBall();
+  };
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; tick(); }); } }, { passive: true });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 120); });
+  addEventListener('load', build);
+  build();
+
+  // ---------- 延伸區 ----------
+  document.querySelectorAll('.flip').forEach(c => c.addEventListener('click', () => {
+    c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  }));
+  const rail = document.getElementById('rail');
+  const step = dir => { const card = rail.querySelector('.person'); rail.scrollBy({ left: dir * (card.offsetWidth + 18), behavior: reduce ? 'auto' : 'smooth' }); };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+  const heads = [...document.querySelectorAll('.stack thead th')].map(th => th.textContent);
+  document.querySelectorAll('.stack tbody tr').forEach(tr => [...tr.cells].forEach((td, i) => td.dataset.l = heads[i]));
+  // 隨機抽題：每部各兩題，選項順序也打亂
+  const BANK = [{"d": "rules", "q": "一支球隊在場上最多可以有幾個人（含守門員）？", "o": ["7 人", "11 人", "15 人"], "a": 1, "e": "足球是十一人制，每隊場上最多 11 人，其中一人是守門員。"}, {"d": "rules", "q": "場上誰可以在自己的禁區裡用手碰球？", "o": ["守門員", "隊長", "每個後衛"], "a": 0, "e": "只有守門員可以在自己的禁區內用手；其他球員用手碰球就可能是手球犯規。"}, {"d": "rules", "q": "怎樣才算進球？", "o": ["球碰到球門線就算", "整顆球越過球門線", "球打中門柱就算"], "a": 1, "e": "整顆球完全越過兩根門柱之間的球門線，才算進球。"}, {"d": "rules", "q": "同一場比賽拿到兩張黃牌，會怎樣？", "o": ["什麼事都沒有", "換成紅牌，必須離場", "只要罰站五分鐘"], "a": 1, "e": "兩張黃牌就等於一張紅牌，球員要離開球場，而且不能換人補上。"}, {"d": "rules", "q": "球從邊線出界後，要怎麼把球擲回場內？", "o": ["用腳踢回去", "單手丟回去", "雙手把球從頭後方擲出"], "a": 2, "e": "擲界外球要雙手持球，從頭的後方擲出，雙腳也要踩在地上。"}, {"d": "rules", "q": "九十分鐘到了，裁判還加了幾分鐘，這叫什麼？", "o": ["補時", "延長賽", "PK 大戰"], "a": 0, "e": "補時是補回換人、受傷、慶祝等浪費掉的時間，跟平手才踢的延長賽不一樣。"}, {"d": "rules", "q": "直接自由球可以一腳直接射進對方球門嗎？", "o": ["可以，進球算數", "不行，一定要先傳給隊友", "不行，只能往後踢"], "a": 0, "e": "直接自由球可以直接射門得分；要先碰到別人才算的是「間接」自由球。"}, {"d": "rules", "q": "角球直接踢進對方球門，算不算進球？", "o": ["不算", "算", "要重踢一次"], "a": 1, "e": "角球可以直接射進對方球門得分。"}, {"d": "history", "q": "1914 年在臺南長老教中學推廣足球的校長是誰？", "o": ["萬榮華", "李惠堂", "河瀨半四郎"], "a": 0, "e": "萬榮華在臺南長老教中學（今長榮中學）推廣英式足球。"}, {"d": "history", "q": "當年把足球列為「校技」的臺北二中，就是今天的哪所學校？", "o": ["建國中學", "成功高中", "長榮中學"], "a": 1, "e": "臺北二中就是今天的成功高中。"}, {"d": "history", "q": "1954、1958 年拿下亞運金牌的代表隊，球員主要來自哪裡？", "o": ["香港", "日本", "韓國"], "a": 0, "e": "代表隊以香港球員為主，大家叫他們「港腳」。"}, {"d": "history", "q": "1977 年，木蘭女足在臺北拿下哪項冠軍？", "o": ["奧運金牌", "亞洲盃女子足球賽", "FIFA 女子世界盃"], "a": 1, "e": "木蘭女足在 1977 年贏得第二屆亞洲盃女子足球賽冠軍。"}, {"d": "history", "q": "1974 年離開亞足聯後，代表隊轉往哪一洲參賽？", "o": ["歐洲", "大洋洲", "非洲"], "a": 1, "e": "這段經歷常被叫做「大洋洲流浪」。"}, {"d": "history", "q": "1989 年，臺灣用什麼名稱重返亞足聯？", "o": ["中華台北", "臺灣隊", "福爾摩沙"], "a": 0, "e": "1989 年臺灣以「中華台北」的名義重返亞足聯。"}, {"d": "history", "q": "2004 年臺灣主辦的 FIFA 世界盃，是幾人制足球？", "o": ["十一人制", "七人制", "五人制"], "a": 2, "e": "臺灣主辦的是 FIFA 五人制足球世界盃，在臺大與林口體育館比賽。"}, {"d": "history", "q": "2012 年加盟中國深圳紅鑽的臺灣球員是誰？", "o": ["陳柏良", "周定洋", "陳昌源"], "a": 0, "e": "陳柏良 2012 年前往中國聯賽發展。"}, {"d": "leagues", "q": "「國家德比」是西甲哪兩隊的對決？", "o": ["皇家馬德里 vs 巴塞隆納", "拜仁慕尼黑 vs 多特蒙德", "曼聯 vs 利物浦"], "a": 0, "e": "皇家馬德里對巴塞隆納，就是西甲的國家德比。"}, {"d": "leagues", "q": "拜仁慕尼黑和多特蒙德，是哪個聯賽的球隊？", "o": ["英超", "德甲", "法甲"], "a": 1, "e": "這兩隊都在德國的德甲。"}, {"d": "leagues", "q": "德甲的「50+1」制度，主要是讓誰保有決定權？", "o": ["俱樂部的會員（球迷）", "外國老闆", "電視台"], "a": 0, "e": "50+1 讓會員協會保有過半的投票權，球迷能參與俱樂部的決策。"}, {"d": "leagues", "q": "被稱為「小世界盃」的是哪個聯賽？", "o": ["義甲", "西甲", "英超"], "a": 0, "e": "義甲因為球星雲集，被稱為「小世界盃」。"}, {"d": "leagues", "q": "被稱為「超級新星搖籃」的是哪個聯賽？", "o": ["德甲", "法甲", "義甲"], "a": 1, "e": "法甲出了很多年輕新星，所以有這個稱號。"}, {"d": "leagues", "q": "英超球星哈蘭德最擅長做什麼？", "o": ["守門", "進球", "擲界外球"], "a": 1, "e": "哈蘭德是英超的進球機器。"}, {"d": "leagues", "q": "法甲球星登貝萊有什麼特色？", "o": ["只會用左腳", "左右腳都能處理球", "專門守門"], "a": 1, "e": "登貝萊左右腳都很好用，防守者很難猜他往哪邊突破。"}, {"d": "leagues", "q": "英超是哪個國家的聯賽？", "o": ["西班牙", "英格蘭", "義大利"], "a": 1, "e": "英超（Premier League）是英格蘭的頂級聯賽。"}];
+  const qbox = document.getElementById('qbox'), scoreEl = document.getElementById('score');
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // ---------- 問答排名（Google 試算表）----------
+  // 把 Apps Script 部署後的網址貼在下面引號裡；空白時只顯示自己的分數。
+  const STATS_URL = '';
+  const rankEl = document.getElementById('rank');
+  const hit = q => STATS_URL ? fetch(STATS_URL + '?' + q, { cache: 'no-store' }).then(r => r.json()) : Promise.reject();
+  try { if (STATS_URL && !sessionStorage.getItem('fv')) { hit('a=view').catch(() => {}); sessionStorage.setItem('fv', '1'); } } catch (e) {}
+  // 只在逗號後換行，不會剩一兩個字掉到下一行
+  const nb = t => t.replace(/([，、；])/g, '$1\n').split('\n').map(x => '<span class="nb">' + x + '</span>').join('');
+  const praise = (r, t) => r === t ? ['滿分！', '你真的「足」夠了解！'] : r >= t - 2 ? ['很厲害！', '只差一點點就滿分。'] : r >= t / 2 ? ['不錯喔！', '再逛一次專題，就能更上一層樓。'] : ['沒關係！', '往上滑再逛一遍，換一組題目再挑戰。'];
+  const cheer = (r, t) => { const [a, b] = praise(r, t); return '<p class="r-pct">' + a + '</p><p class="r-note">' + nb(b) + '</p>'; };
+  const showRank = (r, t, st) => {
+    let html = '<p class="r-score">你答對 ' + r + ' / ' + t + ' 題</p>';
+    if (st) {
+      const n = st.dist.reduce((a, b) => a + b, 0), others = n - 1;
+      const lower = st.dist.slice(0, r).reduce((a, b) => a + b, 0);
+      if (others >= 9) html += '<p class="r-pct">你贏過了 ' + Math.round(lower / others * 100) + '% 的作答者</p>';
+      else html += cheer(r, t) + '<p class="r-note">' + nb('目前共 ' + n + ' 次作答，人數多一點就會顯示排名。') + '</p>';
+      const mx = Math.max(...st.dist, 1);
+      html += '<div class="hist" aria-hidden="true">' + st.dist.map((c, i) => '<div class="bar' + (i === r ? ' me' : '') + '" style="height:' + Math.max(3, c / mx * 100) + '%" title="' + c + ' 次"></div>').join('') + '</div>' +
+        '<div class="axis" aria-hidden="true">' + st.dist.map((c, i) => '<span>' + i + ' 題</span>').join('') + '</div>' +
+        '<p class="r-foot">已有 ' + st.views + ' 人次造訪 · ' + n + ' 次作答</p>';
+    } else html += cheer(r, t);
+    rankEl.innerHTML = html; rankEl.hidden = false;
+  };
+  const finish = (r, t) => {
+    rankEl.hidden = false; rankEl.innerHTML = '<p class="r-score">你答對 ' + r + ' / ' + t + ' 題</p><p class="r-note">正在和其他人比較……</p>';
+    hit('a=submit&s=' + r).then(st => showRank(r, t, st)).catch(() => showRank(r, t, null));
+  };
+
+  let right = 0, qTotal = 0, answered = 0;
+  const deal = () => {
+    right = 0; answered = 0; rankEl.hidden = true;
+    const picks = ['history', 'rules', 'leagues'].flatMap(d => shuffle(BANK.filter(q => q.d === d)).slice(0, 2));
+    qTotal = picks.length;
+    qbox.innerHTML = picks.map((q, n) => {
+      const order = shuffle(q.o.map((t, i) => i));
+      return '<div class="q" data-a="' + order.indexOf(q.a) + '"><h3><span>Q' + (n + 1) + '</span>' + esc(q.q) + '</h3><div class="opts">' +
+        order.map(i => '<button type="button">' + esc(q.o[i]) + '</button>').join('') + '</div><p class="fb" aria-live="polite"></p><p class="ex" hidden>' + esc(q.e) + '</p></div>';
+    }).join('');
+    scoreEl.textContent = '答對 0 / ' + qTotal;
+    qbox.querySelectorAll('.q').forEach(q => {
+      const ans = Number(q.dataset.a), btns = [...q.querySelectorAll('.opts button')], fb = q.querySelector('.fb');
+      btns.forEach((b, i) => b.addEventListener('click', () => {
+        btns.forEach(x => x.disabled = true);
+        btns[ans].classList.add('ok');
+        if (i === ans) { right++; fb.textContent = '答對了！'; }
+        else { b.classList.add('no'); fb.textContent = '差一點，正確答案是「' + btns[ans].textContent + '」。'; }
+        q.querySelector('.ex').hidden = false;
+        scoreEl.textContent = '答對 ' + right + ' / ' + qTotal;
+        if (++answered === qTotal) finish(right, qTotal);
+      }));
+    });
+  };
+
+  // ---------- 回到最上面 ----------
+  const totop = document.querySelector('.totop'), openingEl = document.querySelector('.opening');
+  const toggleTop = () => totop.classList.toggle('on', scrollY > openingEl.offsetHeight * .8);
+  addEventListener('scroll', toggleTop, { passive: true }); toggleTop();
+  totop.addEventListener('click', () => { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); totop.blur(); });
+
+  // ---------- 插畫預先下載＋淡入 ----------
+  document.querySelectorAll('.era .stage img').forEach(img => {
+    const ok = () => img.classList.add('ok');
+    if (img.complete && img.naturalWidth) ok(); else { img.addEventListener('load', ok); img.addEventListener('error', ok); }
+  });
+  const eraList = [...document.querySelectorAll('.era')];
+  const pre = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const i = eraList.indexOf(e.target);
+    [eraList[i], eraList[i + 1]].forEach(sec => sec && sec.querySelectorAll('.stage img').forEach(img => { img.loading = 'eager'; }));
+    pre.unobserve(e.target);
+  }), { rootMargin: '150% 0px' });
+  eraList.forEach(sec => pre.observe(sec));
+  document.getElementById('reroll').addEventListener('click', () => { deal(); document.getElementById('quiz').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+  deal();
+}
+
+</script>
+</body>
+</html>
