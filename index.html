@@ -151,6 +151,7 @@ html{font-size:clamp(15px,calc(.35vw + 12.5px),20px)}
 .stop .copy{container-type:inline-size}
 .stop .copy h2{white-space:nowrap;font-size:clamp(1.5rem,min(4.6vw,12cqi),3.3rem)}
 td:first-child{white-space:nowrap}
+.seg{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -591,8 +592,8 @@ svg:has(.hl[data-k=newball].show) .pbody{animation:deflate 2.6s .25s cubic-bezie
 .facts{background:var(--grass);background-image:radial-gradient(#ffffff10 1px,transparent 1.5px);background-size:9px 9px}
 .facts .sec-head p{color:#f1e9d6}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.flip{display:block;width:100%;perspective:900px;min-height:300px;border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.flip-in{display:block;position:relative;width:100%;height:100%;min-height:300px;transition:transform .6s;transform-style:preserve-3d}
+.flip{display:block;width:100%;perspective:900px;min-height:max(300px,var(--ch,0px));border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip-in{display:block;position:relative;width:100%;height:100%;min-height:max(300px,var(--ch,0px));transition:transform .6s;transform-style:preserve-3d}
 .flip[aria-pressed=true] .flip-in{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;width:100%;backface-visibility:hidden;padding:22px 20px;display:flex;flex-direction:column;border-radius:4px}
 .front{background:var(--paper);box-shadow:6px 6px 0 #2d2c2840}
@@ -604,7 +605,7 @@ svg:has(.hl[data-k=newball].show) .pbody{animation:deflate 2.6s .25s cubic-bezie
 .back strong{font:900 1.15rem/1.4 var(--serif);margin-bottom:8px;color:#f3d99e}
 .flip:focus-visible{outline:3px solid #f3d99e;outline-offset:4px}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.cards{grid-template-columns:1fr}.flip,.flip-in{min-height:250px}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.flip,.flip-in{min-height:max(250px,var(--ch,0px))}}
 .band{padding:clamp(56px,8vw,110px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 .sec-head{text-align:center;margin-bottom:38px}
@@ -614,8 +615,8 @@ svg:has(.hl[data-k=newball].show) .pbody{animation:deflate 2.6s .25s cubic-bezie
 .facts2 .sec-head .box{background:var(--paper);color:var(--brown)}
 .facts2 .sec-head p{color:#eadcc6}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.flip{display:block;width:100%;perspective:900px;min-height:300px;border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.flip-in{display:block;position:relative;width:100%;height:100%;min-height:300px;transition:transform .6s;transform-style:preserve-3d}
+.flip{display:block;width:100%;perspective:900px;min-height:max(300px,var(--ch,0px));border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip-in{display:block;position:relative;width:100%;height:100%;min-height:max(300px,var(--ch,0px));transition:transform .6s;transform-style:preserve-3d}
 .flip[aria-pressed=true] .flip-in{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;width:100%;backface-visibility:hidden;padding:22px 20px;display:flex;flex-direction:column;border-radius:4px}
 .front{background:var(--paper)}
@@ -627,7 +628,7 @@ svg:has(.hl[data-k=newball].show) .pbody{animation:deflate 2.6s .25s cubic-bezie
 .back strong{font:900 1.15rem/1.4 var(--serif);margin-bottom:8px}
 .flip:focus-visible{outline:3px solid #f3d99e;outline-offset:4px}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.cards{grid-template-columns:1fr}.flip,.flip-in{min-height:240px}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.flip,.flip-in{min-height:max(240px,var(--ch,0px))}}
 .people{background:var(--paper2)}
 .rail-wrap{position:relative}
 .rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 20px;scrollbar-width:thin}
@@ -1024,13 +1025,15 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // ---------- 不讓最後一行只剩一兩個字 ----------
-  const ORPH = 'h1,h2,h3,h4,p,strong,small,li,figcaption,td,th,.box,.q h3,.ans,.q,.rlaw,.lede,.r-pct,.sticker > span,.back p,.back span,.part p > span';
+  // 不可拆開的詞（自動整理自網頁內容；新增內容時可把專有名詞加在這裡，用空白分隔）
+  const SEGDICT = '一中 一位 一個 一刻 一場 一定 一對 一對一 一屆 一度 一座 一所 一樣 一次 一段 一百 一百年 一萬 一萬五千 一起 一路 一部 一隊 一顆 一點 一點點 三部 上場 上馬 下來 下滑 下面 不同 不同於 不是 不會 不知 不算 不能 不行 世界 世界盃 並非 中國 中場 中學 中校 中華 中華台北 中華民國 中華足協 主罰 主裁判 主辦 二中 二屆 二部 五人制 五個 五千 五大 五種 亞洲 亞洲盃 亞洲足球聯盟 亞足聯 亞運 交手 交流 人才 人牆 人物 人間 今天 他人 代表 代表人 代表隊 以上 以及 任一 位置 使用 來源 來自 俱樂部 倒數 停下 傳球 入門 全國 全國大賽 全島 全島冠軍 兩屆 兩年 兩項 公告 公尺 其中 其他 其他人 其實 冠軍 凱恩 出任 出來 出界 分鐘 判決 別人 利物浦 到手 前往 前進 前鋒 前面 加入 加盟 助理 助理裁判 助跑 動作 區內 十二 協助 南甲子園 南部 參加 參拜 參與 參與者 參賽 反擊 受傷 受到 另外 只有 可以 可能 台北 右腳 各地 同一 同於 名義 否則 告訴 周定洋 哈蘭德 哈里 回來 回到 回流 國大 國家 國家德比 國聯 國防 國防軍 國際米蘭 在校 地區 地方 地面 培育 基層 場上 場邊 墜球 外線 多少 多特蒙德 大利 大家 大戰 大批 大會 大洋 大洋洲 大賽 失去 女子 女足 好幾 姆巴佩 始終 孩子 學校 學生 守門 守門員 安全 安東尼 完全 完成 定位 定位球 宣教 家長 射門 對手 對抗 對方 小世界盃 少於 尤文圖斯 就是 就算 工作 左右 巴克 巴塞隆納 巴爾科拉 帕斯 常見 平台 平手 年後 年輕 年長 幾分 幾分鐘 幾支 幾段 廣島 廣島一中 延長 延長賽 建國中學 影像 影響 後場 後衛 得分 從中 從今 德國 德甲 必須 快速 怎麼 怎麼辦 恐怖 意中 慕尼黑 慶祝 成功 成功高中 成立 或是 戰事 戰前 戰術 所學 手持 手球 手臂 拉開 拜仁慕尼黑 拿下 持球 持續 接到 接球 控球 推動 推廣 推進 換人 擴大 改判 政治 故事 效力 教士 教會 教練 整個 方向 方案 方法 日本 明顯 是不是 時期 時間 曼聯 替補 最後 有沒有 期間 木蘭 木蘭女足 本土 李惠堂 東區 校內 校園 校長 案件 榮華 檢查 歐洲 正式 段時間 殿堂 每隊 比分 比賽 民國 決定 決賽 沒有 河瀨半四郎 法國 法甲 波及 流失 流浪 消耗 深圳 深圳紅鑽 港腳 激烈 濃縮 無關 熱潮 爆發 爭議 犯規 球員 球場 球權 球賽 球門 球門區 球門線 球隊 生涯 甲子 男子 界外球 留意 登貝萊 發展 白色 白色恐怖 百年 皇家馬德里 皮球 盃賽 直到 直接 相同 看法 看點 知道 短片 硬幣 碰到 確認 社區 神戶 神戶一中 神社 禁區 移動 空中 空間 突破 站位 第一 第一屆 第一部 第三 第三部 第二 第二名 第二屆 第二部 第四 第四裁判 答案 管家 管理 節奏 米蘭 紀錄 紅牌 終場 終點 組織 組隊 結束 線或 繼續 罰球 罰球點 義甲 而是 耳環 聯盟 聯賽 職業 膠布 自家 自然 自由 自由球 至少 臺北 臺北二中 臺南 臺灣 臺灣地區 臺灣省 舉手 舉辦 英國 英式 英格蘭 英超 莫德里奇 華裔 萊斯 萬榮華 蓄意 處理 衝突 裁判 補時 裝備 製造 西亞 西德 西班牙 西甲 要是 規則 角球 調整 警告 變速 負責 資格 資格賽 賽季 賽程 贏得 超時 超過 越位 越過 足協 足球 足球賽 足聯 身分 身體 轉往 轉播 迪巴拉 退後 逐出 這些 進場 進攻 進球 運動 運動會 過頭 選手 選拔 選擇 邀請 邀請賽 還是 還要 邊後衛 邊線 邊路 那段 重新 重要 重返 金牌 長榮中學 長河 長老 長老教中學 開始 開打 開球 間接 防守 防線 除了 陳昌源 陳柏良 陸續 隊友 靠近 面對 韓國 頂級 項鍊 預測 預賽 顯示 飾品 首屆 香港 馬來 馬來西亞 高中 高舉 黃牌 點點';
+  const ORPH = 'h1,h2,h3,h4,p,strong,small,li,figcaption,td,th,.box,.q h3,.ans,.q,.rlaw,.lede,.r-pct,.sticker > span,.back p,.back span,.part p > span,.face.back';
   const PUNCT = /[，、。！？：；」』）》,.!?:;)\]]$/;
   function noOrphan(root) {
     // 先全部改好、再一次量完（避免一個一個量造成手機卡頓）
     const pend = [];
     root.querySelectorAll(ORPH).forEach(el => { const r = noOrphanOne(el, true, false, true); if (r) pend.push(r); });
-    pend.forEach(p => { const lh = parseFloat(getComputedStyle(p.el).lineHeight) || parseFloat(getComputedStyle(p.el).fontSize) * 1.4; p.ok = p.spans.every(sp => sp.getBoundingClientRect().height < lh * 1.6); });
+    pend.forEach(p => { const lh = parseFloat(getComputedStyle(p.el).lineHeight) || parseFloat(getComputedStyle(p.el).fontSize) * 1.4; const cw = p.el.getBoundingClientRect().width + 1; p.ok = p.spans.every(sp => { const r = sp.getBoundingClientRect(); return r.height < lh * 1.6 && r.width <= cw; }); });
     pend.forEach(p => { if (p.ok) return; const back = document.createTextNode(p.txt); p.spans[0].before(back); p.spans.forEach(sp => sp.remove()); delete p.el.dataset.no; noOrphanOne(p.el, false, true); });
   }
   function noOrphanOne(el, first, noPhrase, defer) {
@@ -1049,7 +1052,8 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
         n.replaceWith(frag);
         if (defer) { el.dataset.no = '1'; return { el, spans, txt }; }
         const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.4;
-        if (spans.every(sp => sp.getBoundingClientRect().height < lh * 1.6)) { el.dataset.no = '1'; return; }
+        const cw = el.getBoundingClientRect().width + 1;
+        if (spans.every(sp => { const r = sp.getBoundingClientRect(); return r.height < lh * 1.6 && r.width <= cw; })) { el.dataset.no = '1'; return; }
         const back = document.createTextNode(txt); spans[0].before(back); spans.forEach(sp => sp.remove());
         return noOrphanOne(el, false, true);
       }
@@ -1072,7 +1076,54 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
     const span = document.createElement('div'); span.innerHTML = n.data.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/(「[^」]{1,6}」)/g, '<x-w>$1</x-w>');
     n.replaceWith(...span.childNodes);
   }));
+  // ---------- 長段落按「詞」換行，不把一個詞切成兩半 ----------
+  const segWords = (function () {
+    const W = new Set(SEGDICT.split(' ')), MAX = 6;
+    const HAN = /[\u3400-\u9fff]/, NOSTART = /[，、。！？：；」』）》,.!?:;)\]％%\s\u00a0]/, NOEND = /[「『（《(\s\u00a0]/;
+    const isHan = c => HAN.test(c);
+    function cut(t) {
+      // 最長詞優先切詞，詞與詞之間插入看不見的換行點
+      const out = []; let i = 0;
+      while (i < t.length) {
+        let L = 1;
+        if (isHan(t[i])) { for (let l = Math.min(MAX, t.length - i); l > 1; l--) if (W.has(t.substr(i, l))) { L = l; break; } }
+        else { while (i + L < t.length && !isHan(t[i + L])) L++; }
+        out.push(t.substr(i, L)); i += L;
+      }
+      return out;
+    }
+    const done = new WeakSet();
+    return function (root) {
+      root.querySelectorAll('p,li,figcaption,td,.face.back,.face.back strong,.box,.lede').forEach(el => {
+        const head = el.matches('.face.back strong');
+        if (el.closest('#qbox') || (!head && el.textContent.replace(/\s/g, '').length <= 30) || !HAN.test(el.textContent)) return;
+        const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => done.has(n) || n.parentNode.closest('x-w,x-b,.law,.ans,.tap,h3') || (n.parentNode.closest('strong') && n.parentNode.closest('strong') !== el) ? 2 : 1 });
+        const list = []; while (tw.nextNode()) list.push(tw.currentNode);
+        list.forEach((n, ni) => {
+          done.add(n);
+          const segs = cut(n.data.replace(/(\d)[ ](?=[\u3400-\u9fff%％])/g, '$1\u00a0'));
+          const brk = segs.map((x, i) => i > 0 && !NOSTART.test(x[0]) && !NOEND.test(segs[i - 1].slice(-1)) && (isHan(x[0]) || isHan(segs[i - 1].slice(-1)) || /[，、。；：」』]$/.test(segs[i - 1])));
+          if (ni === list.length - 1) {
+            // 最後一行至少留 4 個字：把結尾幾個詞黏在一起
+            let c = 0;
+            for (let i = segs.length - 1; i > 0; i--) { c += segs[i].replace(/[，、。！？：；」』）》,.!?:;)\]\s]/g, '').length; brk[i] = false; if (c >= 4) break; }
+          }
+          n.data = segs.map((x, i) => (brk[i] ? '\u200b' : '') + x).join('');
+        });
+        el.classList.add('seg'); el.dataset.no = '1';
+      });
+    };
+  })();
+  segWords(document.body);
   noOrphan(document.body);
+  // 翻面卡片：高度跟著最長的內容走，字不會超出卡片
+  const fitCards = () => document.querySelectorAll('.cards').forEach(c => {
+    c.style.removeProperty('--ch');
+    let m = 0; c.querySelectorAll('.face').forEach(f => { m = Math.max(m, f.scrollHeight); });
+    if (m) c.style.setProperty('--ch', Math.ceil(m + 2) + 'px');
+  });
+  fitCards(); let fcW = innerWidth; addEventListener('resize', () => { if (innerWidth !== fcW) { fcW = innerWidth; fitCards(); } });
+  if (document.fonts) document.fonts.ready.then(fitCards);
 
   // ---------- 問答排名（Google 試算表）----------
   // 把 Apps Script 部署後的網址貼在下面引號裡；空白時只顯示自己的分數。
