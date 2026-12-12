@@ -151,6 +151,7 @@ html{font-size:clamp(15px,calc(.35vw + 12.5px),20px)}
 .stop .copy{container-type:inline-size}
 .stop .copy h2{white-space:nowrap;font-size:clamp(1.5rem,min(4.6vw,12cqi),3.3rem)}
 td:first-child{white-space:nowrap}
+.pretty{}
 .seg{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
 </style>
 </head>
@@ -1094,6 +1095,13 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
     }
     const done = new WeakSet();
     return function (root) {
+      // 翻面卡片背面是直向排列，內文要先包成一段，不然被拆開的字會各自跑到新的一行
+      root.querySelectorAll('.face.back').forEach(f => {
+        if (f.querySelector(':scope > .btxt')) return;
+        const st = f.querySelector(':scope > strong'); const sp = document.createElement('span'); sp.className = 'btxt';
+        let n = st ? st.nextSibling : f.firstChild; const mv = []; while (n) { mv.push(n); n = n.nextSibling; }
+        sp.append(...mv); f.append(sp);
+      });
       root.querySelectorAll('p,li,figcaption,td,.face.back,.face.back strong,.box,.lede').forEach(el => {
         const head = el.matches('.face.back strong');
         if (el.closest('#qbox') || (!head && el.textContent.replace(/\s/g, '').length <= 30) || !HAN.test(el.textContent)) return;
@@ -1101,16 +1109,28 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
         const list = []; while (tw.nextNode()) list.push(tw.currentNode);
         list.forEach((n, ni) => {
           done.add(n);
-          const segs = cut(n.data.replace(/(\d)[ ](?=[\u3400-\u9fff%％])/g, '$1\u00a0'));
+          const t = n.data.replace(/(\d)[ ](?=[\u3400-\u9fff%％])/g, '$1\u00a0');
+          const segs = cut(t);
+          if (!head) {
+            // 內文照一般中文排版逐字換行；只讓最後幾個詞黏在一起，最後一行不會只剩一兩個字，也不會把詞切開
+            n.data = t;
+            if (ni !== list.length - 1) return;
+            let c = 0, i = segs.length - 1;
+            for (; i > 0; i--) { c += segs[i].replace(/[，、。！？：；」』）》,.!?:;)\]\s\u00a0]/g, '').length; if (c >= 2) break; }
+            const tail = segs.slice(i).join('').replace(/\s+$/, ''), trail = t.slice(t.replace(/\s+$/, '').length);
+            if (i <= 0 || tail.length > 10) return;
+            const w = document.createElement('x-w'); w.textContent = tail;
+            n.data = segs.slice(0, i).join(''); n.after(w); if (trail) w.after(trail); el.classList.add('pretty');
+            return;
+          }
           const brk = segs.map((x, i) => i > 0 && !NOSTART.test(x[0]) && !NOEND.test(segs[i - 1].slice(-1)) && (isHan(x[0]) || isHan(segs[i - 1].slice(-1)) || /[，、。；：」』]$/.test(segs[i - 1])));
           if (ni === list.length - 1) {
-            // 最後一行至少留 4 個字：把結尾幾個詞黏在一起
             let c = 0;
             for (let i = segs.length - 1; i > 0; i--) { c += segs[i].replace(/[，、。！？：；」』）》,.!?:;)\]\s]/g, '').length; brk[i] = false; if (c >= 4) break; }
           }
           n.data = segs.map((x, i) => (brk[i] ? '\u200b' : '') + x).join('');
         });
-        el.classList.add('seg'); el.dataset.no = '1';
+        if (head) el.classList.add('seg'); el.dataset.no = '1';
       });
     };
   })();
