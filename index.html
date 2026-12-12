@@ -470,6 +470,7 @@ svg:has(.hl[data-k=newball].show) .pbody{animation:deflate 2.6s .25s cubic-bezie
 .stop::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff08 0 90px,transparent 90px 180px);pointer-events:none}
 .stop-in{position:relative;z-index:2;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,70px);align-items:center}
 .stop.rev .seal{order:2}
+.stop.rev .stop-in{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
 .seal{position:relative;aspect-ratio:1;border-radius:50%;background:#fff;border:10px solid #ffffff55;outline:2px solid #ffffff99;outline-offset:10px;display:grid;place-items:center;box-shadow:0 18px 40px #0004;opacity:0;transform:scale(.85) rotate(-6deg);transition:opacity .7s,transform .7s}
 .seal img{width:66%;height:66%;object-fit:contain}
 .seal .stamp{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--brown);color:#fff;font:900 .9375rem/1 var(--serif);padding:10px 16px;white-space:nowrap;letter-spacing:.1em}
@@ -485,15 +486,17 @@ svg:has(.hl[data-k=newball].show) .pbody{animation:deflate 2.6s .25s cubic-bezie
 .sticker{display:block;background:var(--paper);color:var(--brown);padding:16px 18px;max-width:30em;transform:rotate(-1.2deg);box-shadow:6px 6px 0 #0003;margin-bottom:18px}
 .sticker b{display:block;font:900 .875rem/1 var(--sans);letter-spacing:.14em;color:var(--olive);margin-bottom:8px}
 .sticker span{font:700 1.05rem/1.7 var(--serif)}
-.stars{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:.9375rem}
-.stars em{font-style:normal;background:#ffffff26;padding:4px 10px;border-radius:2px}
+.stars{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9375rem}
+.stars .slabel{flex-basis:100%;font-size:.8125rem;letter-spacing:.2em;opacity:.85}
+.stars em{font-style:normal;background:#ffffff26;padding:4px 9px;border-radius:2px;white-space:nowrap;font-size:.9375rem}
+@media (max-width:600px){.stars em{font-size:.875rem;padding:4px 8px}}
 .lwatch{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:44px;padding:8px 16px;background:#fff;color:var(--brown);text-decoration:none;font:700 .9375rem/1 var(--sans);border-radius:2px}
 .lwatch::before{content:"";border-left:9px solid currentColor;border-block:6px solid transparent}
 .lwatch:hover{background:var(--paper)}
 .hop{position:relative;height:42vh;display:grid;place-items:center;background:var(--paper)}
 .hop p{position:relative;z-index:2;margin:0;background:var(--paper);padding:6px 18px;font:700 clamp(1.1rem,2.6vw,1.5rem)/1.6 var(--serif);color:var(--brown)}
 .hop p small{display:block;font:700 .8125rem/1.4 var(--sans);letter-spacing:.24em;color:var(--olive);text-align:center}
-@media(max-width:760px){.stop{padding-right:54px}#rollball{width:40px;height:40px;margin:-20px 0 0 -20px}.stop-in{grid-template-columns:1fr}.stop.rev .seal{order:0}.seal{width:min(64vw,260px);margin:0 auto 18px}}
+@media(max-width:760px){.stop{padding-right:54px}#rollball{width:40px;height:40px;margin:-20px 0 0 -20px}.stop-in,.stop.rev .stop-in{grid-template-columns:1fr}.stop.rev .seal{order:0}.seal{width:min(64vw,260px);margin:0 auto 18px}}
 </style>
 <div class="part part--night" id="part3"><p><small>第三部</small>五個國家，五種踢法<span>終場哨響，球從球門滾出來，一路飛到歐洲。英格蘭、西班牙、德國、義大利、法國的頂級男子足球聯賽，就是五大聯賽。</span></p></div>
 <section class="stop" id="epl" style="--c:#3d195b">
@@ -505,7 +508,7 @@ svg:has(.hl[data-k=newball].show) .pbody{animation:deflate 2.6s .25s cubic-bezie
       <div class="keys"><span>接球空間</span><span>攻防轉換</span></div>
       <p>看英超時，可以留意球員在接球前怎麼找空間，以及失去球權後的逼搶。邊路突破、快速反擊到定位球，不同球隊有不同的進攻方法。</p>
       <span class="sticker"><b>冷知識</b><span>你一定聽過的「Big 6」豪門：曼聯、曼城、切爾西、阿森納、利物浦和熱刺。</span></span>
-      <div class="stars">代表球星<em>進球機器 哈蘭德</em><em>中場鐵人 萊斯</em></div>
+      <div class="stars"><span class="slabel">代表球星</span><em>進球機器 哈蘭德</em><em>中場鐵人 萊斯</em></div>
       <a class="lwatch" href="https://www.youtube.com/watch?v=ikM-KCzl1wQ" target="_blank" rel="noopener noreferrer">看英超介紹</a>
     </div>
   </div>
@@ -521,7 +524,7 @@ svg:has(.hl[data-k=newball].show) .pbody{animation:deflate 2.6s .25s cubic-bezie
       <div class="keys"><span>控球節奏</span><span>邊路突破</span></div>
       <p>看西甲時，可以留意中場怎麼用短傳調整節奏，邊鋒又怎麼用假動作、變速和內切製造空間。</p>
       <span class="sticker"><b>必看一戰</b><span>皇家馬德里對上巴塞隆納，叫做「國家德比」，是每個賽季必看的巔峰之戰。</span></span>
-      <div class="stars">代表球星<em>頂尖前鋒 姆巴佩</em><em>左腳魔術師 安東尼</em></div>
+      <div class="stars"><span class="slabel">代表球星</span><em>頂尖前鋒 姆巴佩</em><em>左腳魔術師 安東尼</em></div>
       <a class="lwatch" href="https://www.youtube.com/watch?v=2vh6gLm6Rmc" target="_blank" rel="noopener noreferrer">看西甲介紹</a>
     </div>
   </div>
@@ -537,7 +540,7 @@ svg:has(.hl[data-k=newball].show) .pbody{animation:deflate 2.6s .25s cubic-bezie
       <div class="keys"><span>快速推進</span><span>前場跑位</span></div>
       <p>看德甲時，可以留意搶回球權後的快速推進、前鋒的跑位，以及守門員怎麼參與後場傳球。拜仁慕尼黑和多特蒙德，都是常見的入門選擇。</p>
       <span class="sticker"><b>冷知識</b><span>著名的「50+1」制度，讓球隊真正屬於球迷，而不是金主。</span></span>
-      <div class="stars">代表球星<em>頂尖神射手 哈里·凱恩</em></div>
+      <div class="stars"><span class="slabel">代表球星</span><em>頂尖神射手 哈里·凱恩</em></div>
       <a class="lwatch" href="https://www.youtube.com/watch?v=-sQf5PtxS1I" target="_blank" rel="noopener noreferrer">看德甲介紹</a>
     </div>
   </div>
@@ -553,7 +556,7 @@ svg:has(.hl[data-k=newball].show) .pbody{animation:deflate 2.6s .25s cubic-bezie
       <div class="keys"><span>防線站位</span><span>插上進攻</span></div>
       <p>有「小世界盃」之稱，是防守與戰術的殿堂。看義甲時，可以留意防線的站位、盯人與補位；進攻端則看邊後衛插上、中場前進，以及前鋒怎麼拉開防守。</p>
       <span class="sticker"><b>看球衣</b><span>每拿 10 次冠軍，就能在球衣上繡一顆金星：尤文圖斯 3 顆、國米 2 顆、AC 米蘭 1 顆。</span></span>
-      <div class="stars">代表球星<em>中場大師 莫德里奇</em><em>阿根廷新十號 帕斯</em><em>寶石前鋒 迪巴拉</em></div>
+      <div class="stars"><span class="slabel">代表球星</span><em>中場大師 莫德里奇</em><em>新十號 帕斯</em><em>寶石 迪巴拉</em></div>
       <a class="lwatch" href="https://www.youtube.com/watch?v=ykQ1CmBEgk0" target="_blank" rel="noopener noreferrer">看義甲介紹</a>
     </div>
   </div>
@@ -569,7 +572,7 @@ svg:has(.hl[data-k=newball].show) .pbody{animation:deflate 2.6s .25s cubic-bezie
       <div class="keys"><span>一對一</span><span>位置流動</span></div>
       <p>看法甲時，可以留意邊路的一對一、對抗後怎麼護球，以及年輕球員的跑位。以登貝萊為例，左右腳都能處理球，讓防守者很難預測他要走外線還是內切。</p>
       <span class="sticker"><b>為什麼要看</b><span>被稱為「超級新星搖籃」，想在球星成名前先認識他們，就看法甲。</span></span>
-      <div class="stars">代表球員<em>速度極快 登貝萊</em><em>年輕新銳 巴爾科拉</em></div>
+      <div class="stars"><span class="slabel">代表球員</span><em>速度極快 登貝萊</em><em>年輕新銳 巴爾科拉</em></div>
       <a class="lwatch" href="https://www.youtube.com/watch?v=kr-rPsLtphQ" target="_blank" rel="noopener noreferrer">看法甲介紹</a>
     </div>
   </div>
