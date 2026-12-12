@@ -146,8 +146,8 @@ html{font-size:clamp(15px,calc(.35vw + 12.5px),20px)}
 .rank .bar.me::before{content:"你";position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);font:700 .8rem/1 var(--sans);color:#f0d27a;white-space:nowrap}
 .rank .axis{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 4px;font:400 .8rem/1.6 var(--sans);color:#cbbba0}
 .rank .r-foot{font:400 .82rem/1.6 var(--sans);color:#cbbba0;margin:14px 0 0}
-.nw{white-space:nowrap}
-.nb{display:inline-block}
+.nw,x-w{white-space:nowrap}
+.nb,x-b{display:inline-block}
 .stop .copy{container-type:inline-size}
 .stop .copy h2{white-space:nowrap;font-size:clamp(1.5rem,min(4.6vw,12cqi),3.3rem)}
 td:first-child{white-space:nowrap}
@@ -1021,7 +1021,7 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // ---------- 不讓最後一行只剩一兩個字 ----------
-  const ORPH = 'h1,h2,h3,h4,p,strong,small,li,figcaption,td,th,.box,.q h3,.ans,.q,.rlaw,.lede,.r-pct,.sticker > span,.back p,.back span';
+  const ORPH = 'h1,h2,h3,h4,p,strong,small,li,figcaption,td,th,.box,.q h3,.ans,.q,.rlaw,.lede,.r-pct,.sticker > span,.back p,.back span,.part p > span';
   const PUNCT = /[，、。！？：；」』）》,.!?:;)\]]$/;
   function noOrphan(root) {
     // 先全部改好、再一次量完（避免一個一個量造成手機卡頓）
@@ -1032,7 +1032,7 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
   }
   function noOrphanOne(el, first, noPhrase, defer) {
     {
-      if (el.dataset.no || (first && el.querySelector('.nb'))) return;
+      if (el.dataset.no || (first && el.querySelector('x-b,.nb'))) return;
       const nodes = [...el.childNodes].filter(n => n.nodeType === 3 && n.data.trim());
       const n = nodes[nodes.length - 1]; if (!n) return;
       const txt = n.data.replace(/\s+$/, ''), trail = n.data.slice(txt.length);
@@ -1040,9 +1040,9 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
       const parts = txt.replace(/([，、；：])/g, '$1\n').split('\n').filter(Boolean);
       if (!noPhrase && parts.length > 1 && txt.length <= 30 && parts.every(x => x.length <= 13)) {
         const frag = document.createDocumentFragment();
-        parts.forEach(x => { const sp = document.createElement('span'); sp.className = 'nb'; sp.textContent = x; frag.append(sp); });
+        parts.forEach(x => { const sp = document.createElement('x-b'); sp.textContent = x; frag.append(sp); });
         if (trail) frag.append(trail);
-        const spans = [...frag.querySelectorAll('.nb')];
+        const spans = [...frag.querySelectorAll('x-b')];
         n.replaceWith(frag);
         if (defer) { el.dataset.no = '1'; return { el, spans, txt }; }
         const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.4;
@@ -1052,21 +1052,21 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
       }
       let k = 0; while (k < txt.length && PUNCT.test(txt.slice(0, txt.length - k))) k++;
       k += 3; while (k < txt.length && /[A-Za-z0-9]/.test(txt[txt.length - k - 1]) && /[A-Za-z0-9]/.test(txt[txt.length - k])) k++;
-      if (txt.length <= 8 && !nodes.slice(0, -1).length && !el.children.length) { const w = document.createElement('span'); w.className = 'nw'; n.before(w); w.append(n); el.dataset.no = '1'; return; }
+      if (txt.length <= 8 && !nodes.slice(0, -1).length && !el.children.length) { const w = document.createElement('x-w'); n.before(w); w.append(n); el.dataset.no = '1'; return; }
       if (txt.length <= k + 1) {
         // 最後一段字太短（前面是引號詞等元素）：連同前一個元素一起不換行
         const prev = n.previousSibling;
-        if (prev && prev.nodeType === 1 && txt.length <= 4) { const w = document.createElement('span'); w.className = 'nw'; prev.before(w); w.append(prev, n); el.dataset.no = '1'; }
+        if (prev && prev.nodeType === 1 && txt.length <= 4) { const w = document.createElement('x-w'); prev.before(w); w.append(prev, n); el.dataset.no = '1'; }
         return;
       }
-      const span = document.createElement('span'); span.className = 'nw'; span.textContent = txt.slice(-k);
+      const span = document.createElement('x-w'); span.textContent = txt.slice(-k);
       n.data = txt.slice(0, -k); n.after(span); if (trail) span.after(trail);
       el.dataset.no = '1';
     }
   }
   document.querySelectorAll('h3,strong,.ans,.q,p,.box').forEach(el => [...el.childNodes].forEach(n => {
     if (n.nodeType !== 3 || !/「[^」]{1,6}」/.test(n.data)) return;
-    const span = document.createElement('span'); span.innerHTML = n.data.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/(「[^」]{1,6}」)/g, '<span class="nw">$1</span>');
+    const span = document.createElement('div'); span.innerHTML = n.data.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/(「[^」]{1,6}」)/g, '<x-w>$1</x-w>');
     n.replaceWith(...span.childNodes);
   }));
   noOrphan(document.body);
