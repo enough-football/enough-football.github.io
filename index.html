@@ -1101,7 +1101,7 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
         if (f.querySelector(':scope > .btxt')) return;
         const st = f.querySelector(':scope > strong'); const sp = document.createElement('span'); sp.className = 'btxt';
         let n = st ? st.nextSibling : f.firstChild; const mv = []; while (n) { mv.push(n); n = n.nextSibling; }
-        sp.append(...mv); f.append(sp);
+        sp.append(...mv); f.append(sp); sp.dataset.no = '1';
       });
       root.querySelectorAll('p,li,figcaption,td,.face.back,.face.back strong,.box,.lede').forEach(el => {
         const head = el.matches('.face.back strong');
