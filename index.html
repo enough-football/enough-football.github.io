@@ -1042,6 +1042,10 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
     const items = [];
     root.querySelectorAll(ORPH).forEach(el => {
       if (el.dataset.no || el.querySelector('x-b,.nb')) return;
+      // 只有引號詞是獨立元素時，先併回一段文字，才能整句一起判斷要在哪裡換行
+      if (el.children.length && [...el.children].every(c => c.tagName === 'X-W' && /^「[^」]{1,6}」$/.test(c.textContent)) && el.textContent.trim().length <= 60) {
+        [...el.children].forEach(c => c.replaceWith(c.textContent)); el.normalize();
+      }
       const nodes = [...el.childNodes].filter(n => n.nodeType === 3 && n.data.trim());
       const n = nodes[nodes.length - 1]; if (!n) return;
       const clean = n.data.trim();
