@@ -144,6 +144,11 @@ html{font-size:clamp(15px,calc(.35vw + 12.5px),20px)}
 .rank .bar.me::before{content:"你";position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);font:700 .8rem/1 var(--sans);color:#f0d27a;white-space:nowrap}
 .rank .axis{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 4px;font:400 .8rem/1.6 var(--sans);color:#cbbba0}
 .rank .r-foot{font:400 .82rem/1.6 var(--sans);color:#cbbba0;margin:14px 0 0}
+.nw{white-space:nowrap}
+.nb{display:inline-block}
+.stop .copy{container-type:inline-size}
+.stop .copy h2{white-space:nowrap;font-size:clamp(1.5rem,min(4.6vw,12cqi),3.3rem)}
+td:first-child{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -513,7 +518,7 @@ html{font-size:clamp(15px,calc(.35vw + 12.5px),20px)}
       <div class="keys"><span>控球節奏</span><span>邊路突破</span></div>
       <p>看西甲時，可以留意中場怎麼用短傳調整節奏，邊鋒又怎麼用假動作、變速和內切製造空間。</p>
       <span class="sticker"><b>必看一戰</b><span>皇家馬德里對上巴塞隆納，叫做「國家德比」，是每個賽季必看的巔峰之戰。</span></span>
-      <div class="stars">代表球星<em>頂尖前鋒 姆巴佩</em><em>天才少年 亞馬爾</em></div>
+      <div class="stars">代表球星<em>頂尖前鋒 姆巴佩</em><em>左腳魔術師 安東尼</em></div>
       <a class="lwatch" href="https://www.youtube.com/watch?v=2vh6gLm6Rmc" target="_blank" rel="noopener noreferrer">看西甲介紹</a>
     </div>
   </div>
@@ -545,7 +550,7 @@ html{font-size:clamp(15px,calc(.35vw + 12.5px),20px)}
       <div class="keys"><span>防線站位</span><span>插上進攻</span></div>
       <p>有「小世界盃」之稱，是防守與戰術的殿堂。看義甲時，可以留意防線的站位、盯人與補位；進攻端則看邊後衛插上、中場前進，以及前鋒怎麼拉開防守。</p>
       <span class="sticker"><b>看球衣</b><span>每拿 10 次冠軍，就能在球衣上繡一顆金星：尤文圖斯 3 顆、國米 2 顆、AC 米蘭 1 顆。</span></span>
-      <div class="stars">代表球星<em>中場大師 莫德里奇</em><em>邊路推進 萊奧</em><em>盤帶與傳球 耶爾德茲</em></div>
+      <div class="stars">代表球星<em>中場大師 莫德里奇</em><em>阿根廷新十號 帕斯</em><em>寶石前鋒 迪巴拉</em></div>
       <a class="lwatch" href="https://www.youtube.com/watch?v=ykQ1CmBEgk0" target="_blank" rel="noopener noreferrer">看義甲介紹</a>
     </div>
   </div>
@@ -730,9 +735,9 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
       <thead><tr><th>聯賽</th><th>看點</th><th>先記住這件事</th><th>代表球星</th></tr></thead>
       <tbody>
         <tr><td><i style="--c:#3d195b"></i>英超</td><td>接球空間、攻防轉換</td><td>Big 6 豪門</td><td>哈蘭德、萊斯</td></tr>
-        <tr><td><i style="--c:#c2362f"></i>西甲</td><td>控球節奏、邊路突破</td><td>國家德比：皇馬 vs 巴薩</td><td>姆巴佩、亞馬爾</td></tr>
+        <tr><td><i style="--c:#c2362f"></i>西甲</td><td>控球節奏、邊路突破</td><td>國家德比：皇馬 vs 巴薩</td><td>姆巴佩、安東尼</td></tr>
         <tr><td><i style="--c:#8f1d22"></i>德甲</td><td>快速推進、前場跑位</td><td>50+1 制度</td><td>哈里·凱恩</td></tr>
-        <tr><td><i style="--c:#1b5fae"></i>義甲</td><td>防線站位、插上進攻</td><td>10 冠一顆金星</td><td>莫德里奇、萊奧、耶爾德茲</td></tr>
+        <tr><td><i style="--c:#1b5fae"></i>義甲</td><td>防線站位、插上進攻</td><td>10 冠一顆金星</td><td>莫德里奇、帕斯、迪巴拉</td></tr>
         <tr><td><i style="--c:#14294a"></i>法甲</td><td>一對一、位置流動</td><td>超級新星搖籃</td><td>登貝萊、巴爾科拉</td></tr>
       </tbody>
     </table>
@@ -1009,6 +1014,52 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
   const qbox = document.getElementById('qbox'), scoreEl = document.getElementById('score');
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // ---------- 不讓最後一行只剩一兩個字 ----------
+  const ORPH = 'h1,h2,h3,h4,p,strong,small,li,figcaption,td,th,.box,.q h3,.ans,.q,.rlaw,.lede,.r-pct,.sticker > span,.back p,.back span';
+  const PUNCT = /[，、。！？：；」』）》,.!?:;)\]]$/;
+  function noOrphan(root) {
+    root.querySelectorAll(ORPH).forEach(el => noOrphanOne(el, true));
+  }
+  function noOrphanOne(el, first, noPhrase) {
+    {
+      if (el.dataset.no || (first && el.querySelector('.nb'))) return;
+      const nodes = [...el.childNodes].filter(n => n.nodeType === 3 && n.data.trim());
+      const n = nodes[nodes.length - 1]; if (!n) return;
+      const txt = n.data.replace(/\s+$/, ''), trail = n.data.slice(txt.length);
+      // 短句有逗號：只在逗號後換行
+      const parts = txt.replace(/([，、；：])/g, '$1\n').split('\n').filter(Boolean);
+      if (!noPhrase && parts.length > 1 && txt.length <= 30 && parts.every(x => x.length <= 13)) {
+        const frag = document.createDocumentFragment();
+        parts.forEach(x => { const sp = document.createElement('span'); sp.className = 'nb'; sp.textContent = x; frag.append(sp); });
+        if (trail) frag.append(trail);
+        const spans = [...frag.querySelectorAll('.nb')];
+        n.replaceWith(frag);
+        const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.4;
+        if (spans.every(sp => sp.getBoundingClientRect().height < lh * 1.6)) { el.dataset.no = '1'; return; }
+        const back = document.createTextNode(txt); spans[0].before(back); spans.forEach(sp => sp.remove());
+        return noOrphanOne(el, false, true);
+      }
+      let k = 0; while (k < txt.length && PUNCT.test(txt.slice(0, txt.length - k))) k++;
+      k += 3; while (k < txt.length && /[A-Za-z0-9]/.test(txt[txt.length - k - 1]) && /[A-Za-z0-9]/.test(txt[txt.length - k])) k++;
+      if (txt.length <= 8 && !nodes.slice(0, -1).length && !el.children.length) { const w = document.createElement('span'); w.className = 'nw'; n.before(w); w.append(n); el.dataset.no = '1'; return; }
+      if (txt.length <= k + 1) {
+        // 最後一段字太短（前面是引號詞等元素）：連同前一個元素一起不換行
+        const prev = n.previousSibling;
+        if (prev && prev.nodeType === 1 && txt.length <= 4) { const w = document.createElement('span'); w.className = 'nw'; prev.before(w); w.append(prev, n); el.dataset.no = '1'; }
+        return;
+      }
+      const span = document.createElement('span'); span.className = 'nw'; span.textContent = txt.slice(-k);
+      n.data = txt.slice(0, -k); n.after(span); if (trail) span.after(trail);
+      el.dataset.no = '1';
+    }
+  }
+  document.querySelectorAll('h3,strong,.ans,.q,p,.box').forEach(el => [...el.childNodes].forEach(n => {
+    if (n.nodeType !== 3 || !/「[^」]{1,6}」/.test(n.data)) return;
+    const span = document.createElement('span'); span.innerHTML = n.data.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/(「[^」]{1,6}」)/g, '<span class="nw">$1</span>');
+    n.replaceWith(...span.childNodes);
+  }));
+  noOrphan(document.body);
+
   // ---------- 問答排名（Google 試算表）----------
   // 把 Apps Script 部署後的網址貼在下面引號裡；空白時只顯示自己的分數。
   const STATS_URL = 'https://script.google.com/macros/s/AKfycby9M3JJ0RL0zM70kcRksy-qC9Oa_XTrxZH3vEATEer1xN8kQixEZCigvBGKTRnsTjrz9A/exec';
@@ -1035,7 +1086,7 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
         '<div class="axis" aria-hidden="true">' + st.dist.map((c, i) => '<span>' + i + ' 題</span>').join('') + '</div>' +
         '<p class="r-foot">已有 ' + st.views + ' 人次造訪 · ' + n + ' 次作答</p>';
     } else html += cheer(r, t);
-    rankEl.innerHTML = html; rankEl.hidden = false;
+    rankEl.innerHTML = html; rankEl.hidden = false; noOrphan(rankEl);
   };
   const finish = (r, t) => {
     rankEl.hidden = false; rankEl.innerHTML = '<p class="r-score">你答對 ' + r + ' / ' + t + ' 題</p><p class="r-note r-wait">正在和其他人比較<span class="dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>';
@@ -1065,6 +1116,7 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
         if (++answered === qTotal) finish(right, qTotal);
       }));
     });
+    noOrphan(qbox);
   };
 
   // ---------- 回到最上面 ----------
