@@ -376,6 +376,25 @@ html{font-size:clamp(15px,calc(.35vw + 12.5px),20px)}
       <g class="hl" data-k="corner"><path class="glow" d="M680 1010 A40 40 0 0 1 640 1050 L680 1050Z"/><text class="lbl" x="520" y="1000">角球區</text></g>
       <g class="hl" data-k="goalarea"><rect class="glow" x="248.4" y="995" width="183.2" height="55"/><text class="lbl" x="440" y="985">球門區</text></g>
       <g class="hl" data-k="board"><rect x="-36" y="470" width="120" height="70" rx="6" fill="#222" stroke="#fff" stroke-width="3"/><text x="24" y="518" text-anchor="middle" font-family="Arial" font-weight="700" font-size="34" fill="#7cff6b">+ 補時</text></g>
+      <g class="hl" data-k="newball">
+        <circle cx="190" cy="525" r="24" fill="#cfc6b4" stroke="#fff" stroke-width="3"/><path d="M174 511 l11 9 -7 8 12 11" fill="none" stroke="#6b5a45" stroke-width="3" stroke-linecap="round"/>
+        <path d="M170 505 L210 545 M210 505 L170 545" stroke="#d9433b" stroke-width="7" stroke-linecap="round"/>
+        <path d="M228 525 H310" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/><path d="M304 512 L319 525 L304 538" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text class="lbl" x="120" y="478">破掉的球</text><text class="lbl" x="232" y="670">換新球，墜球重開</text>
+      </g>
+      <g class="hl" data-k="kit">
+        <circle class="glow" cx="340" cy="680" r="46"/><circle class="dot red" cx="340" cy="680" r="24"/>
+        <path d="M398 600 a22 22 0 0 0 44 0" fill="none" stroke="#f0c43c" stroke-width="5" stroke-linecap="round"/><circle cx="420" cy="626" r="7" fill="#f0c43c" stroke="#fff" stroke-width="2"/>
+        <path d="M402 590 L440 632 M440 590 L402 632" stroke="#d9433b" stroke-width="6" stroke-linecap="round"/>
+        <text class="lbl" x="456" y="622">飾品要拿下</text><text class="lbl" x="180" y="770">膠布貼住也不行</text>
+      </g>
+      <g class="hl" data-k="officials">
+        <rect x="-36" y="470" width="120" height="70" rx="6" fill="#222" stroke="#fff" stroke-width="3"/><text x="24" y="518" text-anchor="middle" font-family="Arial" font-weight="700" font-size="34" fill="#7cff6b">+ 補時</text>
+        <text class="lbl" x="96" y="515">第四裁判</text>
+        <path d="M-4 210 V290" stroke="#fff" stroke-width="4"/><path d="M-4 210 h30 l-6 11 6 11 h-30z" fill="#f3c623" stroke="#fff" stroke-width="2"/>
+        <path d="M684 760 V840" stroke="#fff" stroke-width="4"/><path d="M684 760 h-30 l6 11 -6 11 h30z" fill="#f3c623" stroke="#fff" stroke-width="2"/>
+        <text class="lbl" x="34" y="262">助理裁判</text><text class="lbl" x="520" y="815">助理裁判</text>
+      </g>
       <g class="hl" data-k="pk"><circle class="dot gk" cx="340" cy="1040" r="13"/><circle class="dot red" cx="340" cy="525" r="13"/><circle class="dot red" cx="300" cy="525" r="13"/><circle class="dot blue" cx="380" cy="525" r="13"/><circle class="dot blue" cx="420" cy="525" r="13"/><text class="lbl" x="440" y="480">其他球員在中圈等</text></g>
 
       <g class="hl" data-k="shot">
@@ -397,9 +416,9 @@ html{font-size:clamp(15px,calc(.35vw + 12.5px),20px)}
 
   <div class="rbeats">
     <div class="rbeat" data-ball="340,525" data-k="goals"><span class="rlaw">第 1 支 · 比賽場地</span><span class="box">球門是白色的，寬 7.32 公尺、高 2.44 公尺。<small>球要完全越過球門線，才算進球。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=_2Eq6lJ6uBM" target="_blank" rel="noopener noreferrer">看「比賽場地」</a></div>
-    <div class="rbeat" data-ball="340,525" data-k="center"><span class="rlaw">第 2 支 · 足球</span><span class="box">比賽中球破了怎麼辦？裁判會停下比賽，換一顆新球。<small>換好球後，用墜球重新開始。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=ewoiMRdSmOo" target="_blank" rel="noopener noreferrer">看「足球」</a></div>
+    <div class="rbeat" data-ball="340,525" data-k="newball"><span class="rlaw">第 2 支 · 足球</span><span class="box">比賽中球破了怎麼辦？裁判會停下比賽，換一顆新球。<small>換好球後，用墜球重新開始。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=ewoiMRdSmOo" target="_blank" rel="noopener noreferrer">看「足球」</a></div>
     <div class="rbeat" data-ball="340,525" data-k="team"><span class="rlaw">第 3 支 · 球員</span><span class="box">每隊最多 11 人上場，其中一人必須是守門員。<small>一隊少於 7 人，比賽就不能開始或繼續。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=neazaxCd-M4" target="_blank" rel="noopener noreferrer">看「球員」</a></div>
-    <div class="rbeat" data-ball="340,525" data-k="team"><span class="rlaw">第 4 支 · 球員裝備</span><span class="box">安全第一：耳環、項鍊等飾品都不能戴。<small>用膠布貼住也不行，一定要拿下來。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=XsOPO-wbRqY" target="_blank" rel="noopener noreferrer">看「球員裝備」</a></div>
+    <div class="rbeat" data-ball="340,525" data-k="kit"><span class="rlaw">第 4 支 · 球員裝備</span><span class="box">安全第一：耳環、項鍊等飾品都不能戴。<small>用膠布貼住也不行，一定要拿下來。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=XsOPO-wbRqY" target="_blank" rel="noopener noreferrer">看「球員裝備」</a></div>
     <div class="rbeat" data-ball="340,525" data-k="center"><span class="rlaw">第 8 支 · 開始比賽</span><span class="box">中場開球時，對手要離球至少 9.15 公尺。<small>墜球時，除了接球球員，其他人都要退後 4 公尺。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=AP3VnRGNn5c" target="_blank" rel="noopener noreferrer">看「開始與重開比賽」</a></div>
     <div class="rbeat" data-ball="-16,700" data-k="touch"><span class="rlaw">第 9 支 · 出界了沒？</span><span class="box">球要「整個」越過邊線或球門線才算出界，地面、空中都一樣。<small>只壓到一點點線，還是在比賽中。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=HsHl4lugo6k" target="_blank" rel="noopener noreferrer">看「球在比賽中及外」</a></div>
     <div class="rbeat" data-ball="30,690" data-k="touch"><span class="rlaw">第 15 支 · 擲球入場</span><span class="box">界外球直接丟進對方球門，不算進球，改判球門球。<small>要是丟進自家球門，則判對方角球。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=SMiKiETswpM" target="_blank" rel="noopener noreferrer">看「擲球入場」</a></div>
@@ -410,7 +429,7 @@ html{font-size:clamp(15px,calc(.35vw + 12.5px),20px)}
     <div class="rbeat" data-ball="388,996" data-k="gk eight"><span class="rlaw">第 5 支 · 裁判</span><span class="box">守門員用手持球不能超過 8 秒。<small>裁判會舉手倒數最後 5 秒，超時就判給對方角球。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=mAEIoRm60z4" target="_blank" rel="noopener noreferrer">看「裁判」</a></div>
     <div class="rbeat" data-ball="668,1038" data-k="corner"><span class="rlaw">第 17 支 · 角球</span><span class="box">角球可以直接射門得分！<small>但只有射進對方球門才算。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=r2MOkjPDzyY" target="_blank" rel="noopener noreferrer">看「角球」</a></div>
     <div class="rbeat" data-ball="300,1020" data-k="goalarea"><span class="rlaw">第 16 支 · 球門球</span><span class="box">球放定，由守方在球門區內任一點踢出。<small>球被踢到、明顯移動，比賽就正式開始。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=FejpZNqzoKg" target="_blank" rel="noopener noreferrer">看「球門球」</a></div>
-    <div class="rbeat" data-ball="340,525" data-k="board"><span class="rlaw">第 6 支 · 其他賽事執法人員</span><span class="box">第四裁判是「場邊管家」：管理換人、檢查裝備，還要舉牌顯示補時。<small>沿著邊線拿旗的是助理裁判；VAR 則在影像室協助判決。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=raYIKsclevo" target="_blank" rel="noopener noreferrer">看「其他賽事執法人員」</a></div>
+    <div class="rbeat" data-ball="340,525" data-k="officials"><span class="rlaw">第 6 支 · 其他賽事執法人員</span><span class="box">第四裁判是「場邊管家」：管理換人、檢查裝備，還要舉牌顯示補時。<small>沿著邊線拿旗的是助理裁判；VAR 則在影像室協助判決。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=raYIKsclevo" target="_blank" rel="noopener noreferrer">看「其他賽事執法人員」</a></div>
     <div class="rbeat" data-ball="340,525" data-k="board"><span class="rlaw">第 7 支 · 比賽時間</span><span class="box">時間到了還不吹哨？因為有補時。<small>替補、受傷檢查、慶祝進球用掉的時間，裁判會補回來；第四裁判負責舉牌告訴大家補幾分鐘。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=Qyk5Wv8RpJg" target="_blank" rel="noopener noreferrer">看「比賽時間」</a></div>
     <div class="rbeat" data-ball="340,940" data-k="pk"><span class="rlaw">第 10 支 · 決定勝負</span><span class="box">PK 大戰前，裁判先擲硬幣選球門，再擲一次決定誰先踢。<small>比賽中的黃牌紀錄不會帶進 PK 大戰。</small></span><a class="rwatch" href="https://www.youtube.com/watch?v=kEPbnlkJhuY" target="_blank" rel="noopener noreferrer">看「決定勝負」</a></div>
     <div class="rbeat" data-ball="352,1066" data-from="290,770" data-k="shot"><span class="rlaw">最後一擊 · 射門！</span><span class="box">球整個越過球門線，才算進球！<small>從中圈到球門，17 支短片你看懂幾支了？</small></span></div>
