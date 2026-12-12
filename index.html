@@ -151,7 +151,8 @@ html{font-size:clamp(15px,calc(.35vw + 12.5px),20px)}
 .stop .copy{container-type:inline-size}
 .stop .copy h2{white-space:nowrap;font-size:clamp(1.5rem,min(4.6vw,12cqi),3.3rem)}
 td:first-child{white-space:nowrap}
-.pretty{}
+.pretty{text-align:justify;text-justify:inter-character}
+.pretty strong,.pretty h3,.pretty .law,.pretty .ans,.pretty .tap{text-align:left}
 .seg{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
 </style>
 </head>
@@ -1113,14 +1114,16 @@ td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:va
           const segs = cut(t);
           if (!head) {
             // 內文照一般中文排版逐字換行；只讓最後幾個詞黏在一起，最後一行不會只剩一兩個字，也不會把詞切開
-            n.data = t;
+            const raw = n.data; el.classList.add('pretty');
             if (ni !== list.length - 1) return;
-            let c = 0, i = segs.length - 1;
-            for (; i > 0; i--) { c += segs[i].replace(/[，、。！？：；」』）》,.!?:;)\]\s\u00a0]/g, '').length; if (c >= 2) break; }
-            const tail = segs.slice(i).join('').replace(/\s+$/, ''), trail = t.slice(t.replace(/\s+$/, '').length);
-            if (i <= 0 || tail.length > 10) return;
-            const w = document.createElement('x-w'); w.textContent = tail;
-            n.data = segs.slice(0, i).join(''); n.after(w); if (trail) w.after(trail); el.classList.add('pretty');
+            // 結尾最後兩個字（連同標點）不分開，最後一行至少兩個字；左右對齊讓每行都排滿
+            const body = raw.replace(/\s+$/, ''), trail = raw.slice(body.length);
+            let k = 0, h = 0;
+            while (k < body.length && h < 2) { if (!/[，、。！？：；」』）》,.!?:;)\]\s]/.test(body[body.length - 1 - k])) h++; k++; }
+            while (k < body.length && /[0-9A-Za-z]/.test(body[body.length - 1 - k]) && /[0-9A-Za-z]/.test(body[body.length - k])) k++;
+            if (k >= body.length) return;
+            const w = document.createElement('x-w'); w.textContent = body.slice(-k);
+            n.data = body.slice(0, -k); n.after(w); if (trail) w.after(trail);
             return;
           }
           const brk = segs.map((x, i) => i > 0 && !NOSTART.test(x[0]) && !NOEND.test(segs[i - 1].slice(-1)) && (isHan(x[0]) || isHan(segs[i - 1].slice(-1)) || /[，、。；：」』]$/.test(segs[i - 1])));
